@@ -349,15 +349,83 @@ function ExtendingSection() {
   );
 }
 
+const TAB_DATA = [
+  {
+    label: "Pluto Cards",
+    badge: "Zero out-of-policy spend",
+    title: "Programmable cards with real-time limits & controls",
+    features: [
+      "Issue unlimited virtual and physical cards instantly",
+      "Set merchant-level blocks, spend limits, and approval workflows",
+      "Real-time visibility into every transaction — no waiting for EOD",
+      "Freeze, unfreeze, or cancel cards in seconds from anywhere",
+    ],
+    image: "/figmaAssets/sections/platform-pic.png",
+    imageBg: "#ede9e2",
+    imageClass: "w-full h-auto object-contain",
+  },
+  {
+    label: "WhatsApp Sync",
+    badge: "100% receipt capture",
+    title: "Submit receipts instantly via WhatsApp — zero manual uploads",
+    features: [
+      "Get a WhatsApp prompt within seconds of every transaction",
+      "Snap a photo of your receipt and send it to capture",
+      "Pluto auto-matches receipts to the right expense",
+      "Works for every card in your company wallet",
+    ],
+    image: "/figmaAssets/sections/tab-scan-1_1307.png",
+    imageBg: "#1d4143",
+    imageClass: "w-[80%] mx-auto h-auto object-contain block",
+  },
+  {
+    label: "Approvals",
+    badge: "Zero unauthorized spend",
+    title: "Multi-level approvals that move at the speed of your team",
+    features: [
+      "Custom approval chains by merchant, amount, or category",
+      "Approve or reject in 1 tap from WhatsApp or mobile",
+      "Real-time notifications for every pending request",
+      "Full audit trail and policy enforcement on every transaction",
+    ],
+    image: "/figmaAssets/sections/pfind-1_1297.png",
+    imageBg: "#f8f6f1",
+    imageClass: "w-full h-auto object-contain rounded-[8px] shadow-sm",
+  },
+  {
+    label: "ERP Sync",
+    badge: "Automated ERP Sync",
+    title: "Every transaction, coded and synced automatically",
+    features: [
+      "Integrates with Oracle, SAP, QuickBooks, Xero, Zoho",
+      "Auto GL coding with AI-suggested mappings",
+      "VAT-ready for UAE & KSA",
+      "Month-end close in hours, not days",
+      "20 hrs/week saved on manual data entry",
+    ],
+    image: "/figmaAssets/sections/pfind-1_1295.png",
+    imageBg: "#052f31",
+    imageClass: "w-full h-auto object-contain",
+  },
+  {
+    label: "Pluto AI",
+    badge: "Save 100+ hrs/month",
+    title: "Your AI finance assistant that does the admin work for you",
+    features: [
+      "Auto-categorize and code expenses with AI",
+      "Ask PlutoIQ anything about your company spending",
+      "Smart anomaly detection and instant alerts",
+      "Generate reports in seconds using natural language",
+    ],
+    image: "/figmaAssets/sections/chaos-left-card.png",
+    imageBg: "#f8f6f1",
+    imageClass: "w-[75%] mx-auto h-auto object-contain block",
+  },
+];
+
 function PlatformSection() {
   const [activeTab, setActiveTab] = useState(0);
-  const tabs = ["Pluto Cards", "WhatsApp Sync", "Approvals", "ERP Sync", "Pluto AI"];
-  const features = [
-    "Issue unlimited virtual and physical cards instantly",
-    "Set merchant-level blocks, spend limits, and approval workflows",
-    "Real-time visibility into every transaction — no waiting for EOD",
-    "Freeze, unfreeze, or cancel cards in seconds from anywhere",
-  ];
+  const tab = TAB_DATA[activeTab];
 
   return (
     <section className="pt-[80px] pb-0" style={{ backgroundColor: "#f8f6f1" }}>
@@ -369,10 +437,10 @@ function PlatformSection() {
 
         {/* Tab navigation */}
         <div className="flex items-center border-b border-[#052f31]/10 mb-[56px]">
-          {tabs.map((tab, i) => (
+          {TAB_DATA.map((t, i) => (
             <button
-              key={tab}
-              data-testid={`tab-${tab.toLowerCase().replace(/\s+/g, '-')}`}
+              key={t.label}
+              data-testid={`tab-${t.label.toLowerCase().replace(/\s+/g, '-')}`}
               onClick={() => setActiveTab(i)}
               className="flex items-center gap-[8px] px-[20px] pb-[14px] text-[15px] transition-colors relative"
               style={{
@@ -384,32 +452,46 @@ function PlatformSection() {
               }}
             >
               <div className="w-[16px] h-[16px] rounded-[3px] shrink-0" style={{ backgroundColor: i === activeTab ? "#052f31" : "#9a9793", opacity: 0.6 }} />
-              {tab}
+              {t.label}
             </button>
           ))}
         </div>
 
-        <div className="flex items-start gap-[60px]">
-          <div className="flex flex-col gap-[32px] w-[480px] shrink-0 pt-[16px]">
-            <span className="border border-[#052f31]/30 text-[#052f31] text-[13px] font-bold px-[14px] py-[6px] rounded-full w-fit" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
-              Zero out-of-policy spend
+        <div className="flex items-start gap-[60px] min-h-[440px]">
+          <div className="flex flex-col gap-[32px] w-[420px] shrink-0 pt-[16px]">
+            <span
+              className="border border-[#052f31]/30 text-[#052f31] text-[13px] font-bold px-[14px] py-[6px] rounded-full w-fit"
+              style={{ fontFamily: "'Inter Tight', sans-serif" }}
+            >
+              {tab.badge}
             </span>
             <div>
-              <h3 className="text-[#052f31] text-[32px] leading-[1.15] mb-[24px]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800 }}>
-                Programmable cards with real-time limits &amp; controls
+              <h3
+                className="text-[#052f31] text-[32px] leading-[1.15] mb-[24px]"
+                style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800 }}
+              >
+                {tab.title}
               </h3>
               <div className="flex flex-col gap-[16px]">
-                {features.map((f) => (
+                {tab.features.map((f) => (
                   <div key={f} className="flex items-start gap-[12px]">
                     <CheckIcon color="#36dd76" />
-                    <span className="text-[#052f31] text-[15px] leading-[1.4]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>{f}</span>
+                    <span
+                      className="text-[#052f31] text-[15px] leading-[1.4]"
+                      style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}
+                    >
+                      {f}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-          <div className="flex-1">
-            <img src={platformPic} alt="Pluto platform" className="w-full h-auto object-contain block" />
+          <div
+            className="flex-1 flex items-center justify-center min-h-[400px] overflow-hidden"
+            style={{ backgroundColor: tab.imageBg }}
+          >
+            <img src={tab.image} alt={tab.label} className={tab.imageClass} />
           </div>
         </div>
       </div>
