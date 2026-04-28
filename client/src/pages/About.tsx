@@ -7,11 +7,13 @@ const tamaraWordmark = A("tamara-wordmark.png");
 const heroComposite = A("hero-right-composite.png");
 const featureStripImg = A("features-strip.png");
 const aboutPlutoRightImg = A("about-pluto-right.png");
-const chaosPhoneScreen = A("chaos-phone-screen.png");
-const chaosPhoneBezel = A("chaos-phone-bezel.png");
+const chaosPhoneBezel = A("phone-bezel-v2.png");
 const chaosAvatarMohammed = A("chaos-avatar-mohammed.jpg");
 const chaosAvatarSama = A("chaos-avatar-sama.jpg");
 const chaosAvatarSamaPhoto = A("chaos-avatar-sama-photo.jpg");
+const chaosPlutoiqAvatar = A("plutoiq-logo-avatar.png");
+const chaosPlutoiqChatIcon = A("plutoiq-chat-icon.png");
+const chaosMarkAvatar = A("mark-avatar.jpg");
 const platformPic = A("platform-pic.png");
 const testimonialPerson = A("testimonial-person.jpg");
 const trustedLogosImg = A("trusted-logos.png");
@@ -425,19 +427,63 @@ function ChaosSection() {
             </div>
 
             {/* Phone mockup */}
-            <div className="flex-1 flex items-end justify-center px-[40px] pb-0 overflow-hidden">
-              <div className="relative w-[260px] h-[530px] shrink-0">
-                {/* Phone screen content */}
-                <img
-                  src={chaosPhoneScreen}
-                  alt="PlutoIQ"
-                  className="absolute inset-0 w-full h-full object-cover rounded-[32px]"
-                />
-                {/* Phone bezel overlay */}
+            <div className="flex-1 flex items-end justify-center pb-0 overflow-hidden" style={{ paddingLeft: 40, paddingRight: 40 }}>
+              <div className="relative shrink-0" style={{ width: 264, height: 540 }}>
+                {/* Screen content — cream bg with PlutoIQ chat UI */}
+                <div className="absolute overflow-hidden" style={{ inset: 0, borderRadius: 40, backgroundColor: '#ffffff' }}>
+                  {/* Hamburger menu */}
+                  <div className="absolute" style={{ top: 52, left: 18 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                      {[0,1,2].map(i => <div key={i} style={{ width: 18, height: 2, backgroundColor: '#052f31', borderRadius: 1 }} />)}
+                    </div>
+                  </div>
+
+                  {/* Overlapping avatars */}
+                  <div className="absolute" style={{ top: 80, left: '50%', transform: 'translateX(-52px)', display: 'flex' }}>
+                    <div style={{ width: 50, height: 50, borderRadius: '50%', backgroundColor: '#052f31', border: '2.5px solid #fff', overflow: 'hidden', zIndex: 1 }}>
+                      <img src={chaosPlutoiqAvatar} alt="PlutoIQ" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    </div>
+                    <div style={{ width: 50, height: 50, borderRadius: '50%', border: '2.5px solid #fff', overflow: 'hidden', marginLeft: -14, zIndex: 2 }}>
+                      <img src={chaosMarkAvatar} alt="Mark" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    </div>
+                  </div>
+
+                  {/* "Hi, Mark! How can I help you?" */}
+                  <div className="absolute text-center" style={{ top: 142, left: 18, right: 18 }}>
+                    <p style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800, fontSize: 17, color: '#052f31', lineHeight: 1.2 }}>
+                      Hi, Mark! How<br />can I help you?
+                    </p>
+                  </div>
+
+                  {/* PlutoIQ bubble */}
+                  <div className="absolute" style={{ top: 208, left: 10, right: 52, backgroundColor: '#f8f6f1', borderRadius: 8, padding: '10px 12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 5 }}>
+                      <div style={{ width: 16, height: 16, borderRadius: '50%', backgroundColor: '#052f31', overflow: 'hidden', flexShrink: 0 }}>
+                        <img src={chaosPlutoiqChatIcon} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      </div>
+                      <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800, fontSize: 11, color: '#052f31' }}>PlutoIQ</span>
+                    </div>
+                    <p style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: 11, color: '#052f31', lineHeight: 1.3, margin: 0 }}>Hi Mark! How Can I help you today?</p>
+                  </div>
+
+                  {/* Mark Hannigan dark bubble */}
+                  <div className="absolute" style={{ top: 298, left: 48, right: 10, backgroundColor: '#052f31', borderRadius: 8, padding: '10px 12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 5 }}>
+                      <div style={{ width: 14, height: 14, borderRadius: '50%', overflow: 'hidden', flexShrink: 0, backgroundColor: '#f1ebe2' }}>
+                        <img src={chaosMarkAvatar} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      </div>
+                      <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800, fontSize: 11, color: '#ffffff' }}>Mark Hannigan</span>
+                    </div>
+                    <p style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: 11, color: 'rgba(255,255,255,0.85)', lineHeight: 1.3, margin: 0 }}>Please process the expenses below & categorize as per my General Ledger.</p>
+                  </div>
+                </div>
+
+                {/* Phone bezel frame overlay */}
                 <img
                   src={chaosPhoneBezel}
                   alt=""
-                  className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                  className="absolute pointer-events-none"
+                  style={{ inset: 0, width: '100%', height: '100%', objectFit: 'fill' }}
                 />
               </div>
             </div>
