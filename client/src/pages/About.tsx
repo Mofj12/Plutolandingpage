@@ -7,7 +7,7 @@ const tamaraWordmark = A("tamara-wordmark.png");
 const heroComposite = A("hero-right-composite.png");
 const featureStripImg = A("features-strip.png");
 const aboutPlutoRightImg = A("about-pluto-right.png");
-const chaosFullImg = A("chaos-before-full.png");
+const chaosNowCard = A("chaos-left-card.png");
 const platformPic = A("platform-pic.png");
 const testimonialPerson = A("testimonial-person.jpg");
 const trustedLogosImg = A("trusted-logos.png");
@@ -290,10 +290,100 @@ function Pricing() {
   );
 }
 
+const CHAOS_MESSAGES = [
+  {
+    avatar: <div className="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0 text-white text-[13px] font-bold" style={{ background: "linear-gradient(135deg,#7bafd4,#5590c0)" }}>SA</div>,
+    name: "Sama Asfar (Sales)",
+    message: "Any updates on approving my travel expenses?",
+    time: "1m ago",
+  },
+  {
+    avatar: (
+      <div className="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#fff", border: "1px solid #e0e0e0" }}>
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      </div>
+    ),
+    name: "Noura (Marketing)",
+    message: "Hi Mark, I need the OTP you received on the company credit card for our Facebook Ads. I got ...",
+    time: "3m ago",
+  },
+  {
+    avatar: (
+      <div className="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#25D366" }}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.32.57 3.56.57a1 1 0 011 1V20a1 1 0 01-1 1C9.4 21 3 14.6 3 6.5a1 1 0 011-1H7.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+      </div>
+    ),
+    name: "Ahmad Ansari (CFO)",
+    message: "6 Missed Call",
+    time: "5m ago",
+  },
+  {
+    avatar: <div className="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0 text-white text-[13px] font-bold" style={{ background: "linear-gradient(135deg,#c8a080,#a07050)" }}>MA</div>,
+    name: "Mohammed (Auditor)",
+    message: "Hi Mark! There are 187 transactions without any receipts. What happened?",
+    time: "7m ago",
+  },
+  {
+    avatar: <div className="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0 text-white text-[13px] font-bold" style={{ background: "linear-gradient(135deg,#7bafd4,#5590c0)" }}>SA</div>,
+    name: "Sama Asfar",
+    message: "Reminder: 3 pending approvals from last week still unresolved...",
+    time: "15m ago",
+  },
+];
+
 function ChaosSection() {
   return (
-    <section style={{ backgroundColor: "#f8f6f1" }}>
-      <img src={chaosFullImg} alt="The Chaos before Pluto" className="w-full h-auto block" />
+    <section className="py-[80px] px-[60px]" style={{ backgroundColor: "#f1ebe2" }}>
+      <div className="max-w-[1280px] mx-auto">
+        {/* Heading */}
+        <h2 className="text-[56px] leading-[1.1] mb-[48px]">
+          <span className="text-[#052f31]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800, fontStyle: "italic" }}>The Chaos before </span>
+          <span className="text-[#052f31]" style={{ fontFamily: "'Libre Caslon Condensed', serif", fontStyle: "italic" }}>Pluto</span>
+        </h2>
+
+        <div className="grid grid-cols-2 gap-[24px]">
+          {/* LEFT CARD — The Old Way */}
+          <div className="rounded-[20px] overflow-hidden p-[40px] flex flex-col gap-[28px]" style={{ backgroundColor: "#e9e3d8" }}>
+            <div className="flex flex-col gap-[20px]">
+              <span className="inline-flex items-center px-[16px] py-[8px] rounded-full text-white text-[14px] font-bold w-fit" style={{ backgroundColor: "#e06b6b", fontFamily: "'Inter Tight', sans-serif" }}>
+                The Old Way
+              </span>
+              <p className="text-[#052f31] text-[28px] leading-[1.2]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 700 }}>
+                OTP sharing, petty cash vouchers, email approvals, overspending...
+              </p>
+            </div>
+
+            {/* Mock inbox/chat list */}
+            <div className="rounded-[12px] overflow-hidden" style={{ backgroundColor: "#f5f3ef" }}>
+              {/* Search bar */}
+              <div className="px-[16px] py-[10px]" style={{ borderBottom: "1px solid rgba(5,47,49,0.08)" }}>
+                <div className="rounded-[8px] h-[32px] flex items-center px-[10px] gap-[8px]" style={{ backgroundColor: "rgba(5,47,49,0.06)" }}>
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="6" r="5" stroke="#9a9793" strokeWidth="1.5"/><path d="M10 10l4 4" stroke="#9a9793" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                  <span className="text-[#9a9793] text-[12px]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>Search</span>
+                </div>
+              </div>
+              {/* Messages */}
+              {CHAOS_MESSAGES.map((msg, i) => (
+                <div key={i} className="flex items-start gap-[12px] px-[16px] py-[12px]" style={{ borderBottom: i < CHAOS_MESSAGES.length - 1 ? "1px solid rgba(5,47,49,0.07)" : undefined, opacity: i === CHAOS_MESSAGES.length - 1 ? 0.45 : 1 }}>
+                  {msg.avatar}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between mb-[2px]">
+                      <span className="text-[#052f31] text-[13px] font-bold truncate" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{msg.name}</span>
+                      <span className="text-[#9a9793] text-[11px] shrink-0 ml-[8px]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{msg.time}</span>
+                    </div>
+                    <p className="text-[#6b6b6b] text-[12px] leading-[1.35] truncate" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{msg.message}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* RIGHT CARD — Now with Pluto (image asset) */}
+          <div className="rounded-[20px] overflow-hidden">
+            <img src={chaosNowCard} alt="Now with Pluto" className="w-full h-full object-cover object-top" />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
