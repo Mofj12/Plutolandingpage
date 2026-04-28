@@ -11,8 +11,7 @@ const chaosFullImg = A("chaos-before-full.png");
 const platformPic = A("platform-pic.png");
 const testimonialPerson = A("testimonial-person.jpg");
 const trustedLogosImg = A("trusted-logos.png");
-const videoThumb1 = A("video-thumb-1.png");
-const videoThumb2 = A("video-thumb-2.png");
+
 const iconMoney = A("icon-money.png");
 const iconGraph = A("icon-graph.png");
 const iconMessage = A("icon-message.png");
@@ -40,6 +39,13 @@ function CrossIcon() {
   );
 }
 
+const NAV_LINKS = [
+  { label: "About", href: "#about" },
+  { label: "Features", href: "#features" },
+  { label: "Proof", href: "#proof" },
+  { label: "Pricing", href: "#pricing" },
+];
+
 function Nav() {
   return (
     <nav className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-[28px] h-[72px]" style={{ backgroundColor: "#052f31" }}>
@@ -49,17 +55,24 @@ function Nav() {
         <img src={tamaraWordmark} alt="Tamara" className="h-[22px] w-auto object-contain" />
       </div>
       <div className="flex items-center gap-[32px]">
-        {["About", "Features", "Proof", "Pricing"].map(link => (
-          <span key={link} className="text-[#9a9793] text-[13px] cursor-pointer hover:text-[#f1ebe2] transition-colors" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{link}</span>
+        {NAV_LINKS.map(({ label, href }) => (
+          <a
+            key={label}
+            href={href}
+            className="text-[#9a9793] text-[13px] hover:text-[#f1ebe2] transition-colors no-underline"
+            style={{ fontFamily: "'Inter Tight', sans-serif" }}
+          >
+            {label}
+          </a>
         ))}
       </div>
       <div className="flex items-center gap-[12px]">
-        <button className="border border-[#f1ebe2]/40 text-[#f1ebe2] px-[20px] h-[36px] rounded-[6px] text-[14px] font-bold" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+        <a href="#pricing" className="border border-[#f1ebe2]/40 text-[#f1ebe2] px-[20px] h-[36px] rounded-[6px] text-[14px] font-bold inline-flex items-center no-underline" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
           Book a demo
-        </button>
-        <button className="text-[#052f31] px-[20px] h-[36px] rounded-[6px] text-[14px] font-bold" style={{ backgroundColor: "#36dd76", fontFamily: "'Inter Tight', sans-serif" }}>
+        </a>
+        <a href="#pricing" className="text-[#052f31] px-[20px] h-[36px] rounded-[6px] text-[14px] font-bold inline-flex items-center no-underline" style={{ backgroundColor: "#36dd76", fontFamily: "'Inter Tight', sans-serif" }}>
           Sign up for free
-        </button>
+        </a>
       </div>
     </nav>
   );
@@ -136,7 +149,7 @@ function FeaturesStrip() {
 function AboutPluto() {
   const tags = ["Corporate Cards", "Expense Automation", "Approval Workflows", "Bill Payments", "ERP Sync", "Pluto AI", "Reimbursements", "Petty Cash Tracking"];
   return (
-    <section className="relative min-h-[562px] overflow-hidden" style={{ backgroundColor: "#052f31" }}>
+    <section id="about" className="relative min-h-[562px] overflow-hidden" style={{ backgroundColor: "#052f31" }}>
       <div className="max-w-[1320px] mx-auto px-[60px] py-[80px] flex items-center gap-[80px]">
         <div className="flex flex-col gap-[32px] w-[540px] shrink-0">
           <div className="flex flex-col gap-[24px]">
@@ -188,7 +201,7 @@ function Pricing() {
   ];
 
   return (
-    <section className="py-[106px]" style={{ backgroundColor: "#f8f6f1" }}>
+    <section id="pricing" className="py-[106px]" style={{ backgroundColor: "#f8f6f1" }}>
       <div className="max-w-[1148px] mx-auto px-[8px]">
         <div className="flex flex-col gap-[16px] items-center mb-[64px]">
           <div className="text-center">
@@ -287,14 +300,14 @@ function ChaosSection() {
 
 function ExtendingSection() {
   const features = [
-    { icon: iconMoney, title: "Full access to Pluto's product suite", description: "Cards, bills, reimbursements, AI, ERP sync — all included. No feature limits.", iconBg: "#fde9ac" },
+    { icon: iconBriefcase, title: "Full access to Pluto's product suite", description: "Cards, bills, reimbursements, AI, ERP sync — all included. No feature limits.", iconBg: "#fde9ac" },
     { icon: iconGraph, title: "Real-time spend tracking & control", description: "Know exactly what's been spent, by whom, before month end.", iconBg: "#aff1c8" },
-    { icon: iconMessage, title: "Highest cashback on every spend", description: "2% uncapped FX + up to 1% domestic. Earn while your team spends.", iconBg: "#ffc398" },
-    { icon: iconBriefcase, title: "Dedicated support, end to end", description: "A dedicated Pluto Account Manager from day one. Onboarding included.", iconBg: "#aff1c8" },
+    { icon: iconMoney, title: "Highest cashback on every spend", description: "2% uncapped FX + up to 1% domestic. Earn while your team spends.", iconBg: "#ffc398" },
+    { icon: iconMessage, title: "Dedicated support, end to end", description: "A dedicated Pluto Account Manager from day one. Onboarding included.", iconBg: "#aff1c8" },
   ];
 
   return (
-    <section className="py-[80px]" style={{ backgroundColor: "#052f31" }}>
+    <section id="features" className="py-[80px]" style={{ backgroundColor: "#052f31" }}>
       <div className="max-w-[1060px] mx-auto px-[60px] flex flex-col gap-[56px] items-center">
         <div className="flex flex-col gap-[24px] items-center text-center">
           <div className="flex items-center gap-[24px]">
@@ -507,7 +520,7 @@ function TrustedSection() {
   ];
 
   return (
-    <section className="pt-[80px]" style={{ backgroundColor: "#052f31" }}>
+    <section id="proof" className="pt-[80px]" style={{ backgroundColor: "#052f31" }}>
       <div className="max-w-[1320px] mx-auto px-[60px]">
         {/* Heading */}
         <div className="text-center mb-[56px]">
@@ -540,16 +553,36 @@ function TrustedSection() {
           ))}
         </div>
 
-        {/* Testimonial */}
-        <div className="flex gap-0">
-          <div className="w-[140px] shrink-0 overflow-hidden">
-            <img src={testimonialPerson} alt="Jarna Gaglaani" className="w-full h-[340px] object-cover" />
+        {/* Testimonial video cards */}
+        <div className="flex gap-0 overflow-hidden">
+          {/* Left panel — same person, heavily darkened */}
+          <div className="w-[140px] shrink-0 overflow-hidden relative">
+            <img src={testimonialPerson} alt="" className="w-full h-[340px] object-cover object-center" style={{ filter: "brightness(0.25) saturate(0)" }} />
           </div>
-          <div className="flex-1 overflow-hidden">
-            <img src={videoThumb1} alt="Huspy video" className="w-full h-[340px] object-cover" />
+          {/* Center panel — Huspy testimonial */}
+          <div className="flex-1 relative overflow-hidden">
+            <img src={testimonialPerson} alt="Jarna Gaglaani - Huspy" className="w-full h-[340px] object-cover object-top" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+            <div className="absolute top-[16px] left-[20px] flex items-center gap-[6px]">
+              <span className="text-[#f1ebe2] text-[14px] font-bold" style={{ fontFamily: "'Inter Tight', sans-serif" }}>Huspy™</span>
+            </div>
+            <div className="absolute top-[50%] right-[20px] translate-y-[-50%]">
+              <div className="w-[36px] h-[36px] rounded-full flex items-center justify-center" style={{ backgroundColor: "#36dd76" }}>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M5 3.5L11 7L5 10.5V3.5Z" fill="#052f31"/>
+                </svg>
+              </div>
+            </div>
           </div>
-          <div className="w-[280px] shrink-0 overflow-hidden">
-            <img src={videoThumb2} alt="Keyper video" className="w-full h-[340px] object-cover" />
+          {/* Right panel — Keyper */}
+          <div className="w-[280px] shrink-0 overflow-hidden relative" style={{ backgroundColor: "#1d4143" }}>
+            <img src={testimonialPerson} alt="" className="w-full h-[340px] object-cover object-center" style={{ filter: "brightness(0.2) saturate(0)", mixBlendMode: "luminosity" }} />
+            <div className="absolute inset-0 flex flex-col justify-start p-[20px]">
+              <div className="flex items-center gap-[8px]">
+                <span className="text-[#f1ebe2] text-[16px]">✳</span>
+                <span className="text-[#f1ebe2] text-[14px] font-bold" style={{ fontFamily: "'Inter Tight', sans-serif" }}>Keyper</span>
+              </div>
+            </div>
           </div>
         </div>
         <div className="py-[32px] border-t border-[#f1ebe2]/10">
@@ -561,6 +594,32 @@ function TrustedSection() {
             <button className="border border-[#f1ebe2]/30 text-[#f1ebe2] text-[14px] font-bold px-[20px] h-[36px] rounded-[6px]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
               Read story
             </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function VideoSection() {
+  return (
+    <section className="relative overflow-hidden" style={{ backgroundColor: "#052f31" }}>
+      <div className="max-w-[1320px] mx-auto px-[60px] pb-[80px]">
+        <div className="relative w-full" style={{ paddingTop: "56.25%" }}>
+          <div
+            className="absolute inset-0 flex items-center justify-center rounded-[12px] overflow-hidden"
+            style={{ backgroundColor: "#1d4143" }}
+          >
+            <div className="text-center">
+              <div className="w-[64px] h-[64px] rounded-full flex items-center justify-center mx-auto mb-[16px]" style={{ backgroundColor: "#36dd76" }}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M8 5L19 12L8 19V5Z" fill="#052f31"/>
+                </svg>
+              </div>
+              <p className="text-[#f1ebe2] text-[16px] font-bold" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                Video coming soon
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -644,8 +703,8 @@ function Footer() {
           <img src={footerTamara} alt="Tamara" className="h-[22px] w-auto object-contain" />
         </div>
         <div className="flex items-center gap-[24px]">
-          {["About", "Features", "Proof", "Pricing"].map(link => (
-            <span key={link} className="text-[#9a9793] text-[13px] cursor-pointer hover:text-[#f1ebe2] transition-colors" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{link}</span>
+          {NAV_LINKS.map(({ label, href }) => (
+            <a key={label} href={href} className="text-[#9a9793] text-[13px] hover:text-[#f1ebe2] transition-colors no-underline" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{label}</a>
           ))}
         </div>
         <div className="flex items-center gap-[8px]">
@@ -676,11 +735,12 @@ export function About() {
       <HeroSection />
       <FeaturesStrip />
       <AboutPluto />
-      <Pricing />
       <ChaosSection />
       <ExtendingSection />
       <PlatformSection />
       <TrustedSection />
+      <VideoSection />
+      <Pricing />
       <FormSection />
       <Footer />
     </div>
