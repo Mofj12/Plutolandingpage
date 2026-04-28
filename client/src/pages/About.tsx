@@ -1,964 +1,696 @@
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Check, X, ChevronRight, ArrowRight } from "lucide-react";
 
-const featureCards = [
-  {
-    title: "Full access to Pluto's product suite",
-    description: "Cards, bills, reimbursements, AI, ERP sync — all included. No feature limits.",
-    iconSrc: "/figmaAssets/icons-icon-library-1.svg",
-    iconBg: "bg-[#fde9ac]",
-  },
-  {
-    title: "Real-time spend tracking & control",
-    description: "Know exactly what's been spent, by whom, before month end.",
-    iconSrc: "/figmaAssets/icons-icon-library.svg",
-    iconBg: "bg-[#aff1c8]",
-  },
-  {
-    title: "Highest cashback on every spend",
-    description: "2% uncapped FX + up to 1% domestic. Earn while your team spends.",
-    iconSrc: "/figmaAssets/icons-icon-library-3.svg",
-    iconBg: "bg-[#ffc398]",
-  },
-  {
-    title: "Dedicated support, end to end",
-    description: "A dedicated Pluto Account Manager from day one. Onboarding included.",
-    iconSrc: "/figmaAssets/icons-icon-library-2.svg",
-    iconBg: "bg-[#aff1c8]",
-  },
-];
+const A = (file: string) => `/figmaAssets/sections/${file}`;
 
-const heroFeatures = [
-  {
-    iconBg: "bg-[#f87b6e]",
-    label: "Programmable Cards",
-    sub: "Design & set rules for each card",
-  },
-  {
-    iconBg: "bg-[#f0c354]",
-    label: "Spend Controls",
-    sub: "Set custom spend limits & budgets",
-  },
-  {
-    iconBg: "bg-[#4be586]",
-    label: "Expense Tracking",
-    sub: "Track & categorize every expense",
-  },
-  {
-    iconBg: "bg-[#c9b8f0]",
-    label: "AI Analytics",
-    sub: "Automate your expenses with AI",
-  },
-  {
-    iconBg: "bg-[#f0c354]",
-    label: "Cashback Bonus",
-    sub: "Earn rewards with every card spend",
-  },
-];
+const plutoLogo = A("pluto-logo.png");
+const tamaraWordmark = A("tamara-wordmark.png");
+const heroComposite = A("hero-right-composite.png");
+const featureStripImg = A("features-strip.png");
+const aboutPlutoRightImg = A("about-pluto-right.png");
+const pricingImg = A("pricing-plans.png");
+const chaosPhoneScreen = A("chaos-phone-screen.png");
+const chaosAfterCard = A("chaos-after-card.png");
+const platformPic = A("platform-pic.png");
+const testimonialPerson = A("testimonial-person.jpg");
+const videoThumb1 = A("video-thumb-1.png");
+const videoThumb2 = A("video-thumb-2.png");
+const checkIcon = A("icon-check-small.png");
+const iconMoney = A("icon-money.png");
+const iconGraph = A("icon-graph.png");
+const iconMessage = A("icon-message.png");
+const iconBriefcase = A("icon-briefcase.png");
+const logoOrientTravel = A("logo-orient-travel.png");
+const logoHavas = A("logo-havas.png");
+const logoNnc = A("logo-nnc.png");
+const logoFinflx = A("logo-finflx.png");
+const logoChicking = A("logo-chicking.png");
+const logoHuspy = A("logo-huspy.png");
+const logo1 = A("logo-1.png");
+const logo2 = A("logo-2.png");
+const logoCompany = A("logo-company.png");
+const logoMain = A("logo-main.png");
+const footerPluto = A("footer-pluto.png");
+const footerTamara = A("footer-tamara.png");
 
-const aboutTags = [
-  "Virtual Cards",
-  "Expense Tracking",
-  "Spend Limits",
-  "Bills",
-  "Refunds",
-  "Teams",
-  "Reimbursements",
-  "IRL Card Issuing",
-];
-
-const freeFeatures = [
-  "Virtual & Physical Cards",
-  "Unlimited team members",
-  "Real-time spend tracking",
-  "Bill payments & management",
-  "Expense reimbursements",
-  "Accounting integrations (ERP sync)",
-  "Dedicated Tamara champion support",
-  "Pluto AI spend analytics",
-  "Custom approval workflows",
-];
-
-const paidFeatures = [
-  "Virtual & Physical Cards",
-  "Limited team members",
-  "Real-time spend tracking",
-  "Bill payments & management",
-  "Expense reimbursements",
-  "Accounting integrations (ERP sync)",
-  "Standard support only",
-  "Basic analytics",
-  { text: "Custom approval workflows", blocked: true },
-];
-
-const platformTabs = [
-  {
-    label: "Cards",
-    title: "Programmable cards with real-time spend control",
-    features: [
-      "Issue unlimited virtual & physical cards",
-      "Set spend limits per card or per person",
-      "Block specific merchant categories",
-      "Real-time notifications on every transaction",
-    ],
-  },
-  {
-    label: "Approvals",
-    title: "Custom approval workflows, unlimited admins, and more",
-    features: [
-      "Multi-level approval flows for expenses",
-      "Unlimited admin roles & permissions",
-      "Mobile & web approvals in real-time",
-      "Auto-approve rules for recurring expenses",
-    ],
-  },
-  {
-    label: "Accounting",
-    title: "Every transaction, coded and synced automatically",
-    features: [
-      "Automatic GL coding on every transaction",
-      "Native sync with SAP, Oracle, Xero & more",
-      "Custom chart of accounts mapping",
-      "One-click month-end close",
-    ],
-  },
-  {
-    label: "AI",
-    title: "AI that reads, categorizes, & classifies",
-    features: [
-      "Receipt scanning & data extraction",
-      "Automatic expense categorization",
-      "Anomaly detection & fraud alerts",
-      "AI-powered spend forecasting",
-    ],
-  },
-  {
-    label: "Analytics",
-    title: "Deep analytics across every dollar spent",
-    features: [
-      "Real-time spend dashboards by team, project, or vendor",
-      "Budget vs actual comparisons",
-      "Custom report builder",
-      "Export to CSV, PDF, or BI tools",
-    ],
-  },
-];
-
-const companyLogos = [
-  "Chalhoub", "Reon", "Newsport", "Hungry", "Hala",
-  "Bayzat", "Kitopi", "Property Finder", "Namshi", "Talabat",
-  "Floward", "Al Rostamani", "The Luxury Closet", "Autopart",
-];
-
-const stats = [
-  { value: "10,000+", label: "Active cards" },
-  { value: "AED 2B+", label: "Transactions processed" },
-  { value: "98%", label: "Customer satisfaction" },
-];
-
-export const About = (): JSX.Element => {
-  const [activeTab, setActiveTab] = useState(0);
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    company: "",
-    phone: "",
-  });
-
+function Nav() {
   return (
-    <div className="min-h-screen w-full bg-[#052f31] font-['Inter_Tight',Helvetica]">
-      {/* ── NAVBAR ── */}
-      <nav className="sticky top-0 z-50 flex h-16 w-full items-center justify-between border-b border-white/10 bg-[#052f31] px-6 lg:px-12">
-        <div className="flex items-center gap-5">
-          <img
-            className="h-[28px] w-auto"
-            alt="Pluto logo"
-            src="/figmaAssets/pluto-logo.png"
-          />
-          <img
-            className="h-[28px] w-[1px]"
-            alt="Divider"
-            src="/figmaAssets/line-233.svg"
-          />
-          <img
-            className="h-[26px] w-auto object-contain"
-            alt="Tamara wordmark"
-            src="/figmaAssets/wordmark-gradient-1.png"
-          />
-        </div>
-        <div className="hidden items-center gap-8 md:flex">
-          <a href="#about" className="text-sm font-medium text-[#f1ebe2]/70 hover:text-[#f1ebe2] transition-colors">
-            Products
-          </a>
-          <a href="#platform" className="text-sm font-medium text-[#f1ebe2]/70 hover:text-[#f1ebe2] transition-colors">
-            Features
-          </a>
-          <a href="#trusted" className="text-sm font-medium text-[#f1ebe2]/70 hover:text-[#f1ebe2] transition-colors">
-            About
-          </a>
-          <a href="#form" className="text-sm font-medium text-[#f1ebe2]/70 hover:text-[#f1ebe2] transition-colors">
-            Contact
-          </a>
-        </div>
-        <div className="flex items-center gap-3">
-          <Button
-            variant="ghost"
-            className="hidden h-9 px-4 text-sm font-semibold text-[#f1ebe2] hover:bg-white/10 sm:flex"
-          >
-            Log in
-          </Button>
-          <Button
-            className="h-9 rounded-md bg-[#36dd76] px-4 text-sm font-bold text-[#052f31] hover:bg-[#4be586]"
-            onClick={() => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" })}
-          >
-            Get Free Access
-          </Button>
-        </div>
-      </nav>
+    <nav className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-[28px] h-[72px]" style={{ backgroundColor: "#052f31" }}>
+      <div className="flex items-center gap-[16px]">
+        <img src={plutoLogo} alt="Pluto" className="h-[22px] w-auto object-contain" />
+        <div className="w-px h-[28px] bg-white/20" />
+        <img src={tamaraWordmark} alt="Tamara" className="h-[22px] w-auto object-contain" />
+      </div>
+      <div className="flex items-center gap-[32px]">
+        <span className="text-[#9a9793] text-[13px] tracking-[0.25px]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>About</span>
+        <span className="text-[#9a9793] text-[13px] tracking-[0.25px]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>Features</span>
+        <span className="text-[#9a9793] text-[13px] tracking-[0.25px]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>Proof</span>
+        <span className="text-[#9a9793] text-[13px] tracking-[0.25px]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>Pricing</span>
+      </div>
+      <div className="flex items-center gap-[12px]">
+        <button className="border border-[#f1ebe2]/40 text-[#f1ebe2] px-[20px] h-[36px] rounded-[6px] text-[14px] font-bold tracking-[-0.01em]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+          Book a Demo
+        </button>
+        <button className="bg-[#fbd258] text-[#052f31] px-[20px] h-[36px] rounded-[6px] text-[14px] font-bold tracking-[-0.01em]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+          Sign up for free
+        </button>
+      </div>
+    </nav>
+  );
+}
 
-      {/* ── HERO ── */}
-      <section className="relative overflow-hidden bg-[#052f31] px-6 pb-0 pt-20 lg:px-12 lg:pt-24">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-start gap-16 lg:flex-row lg:items-start lg:gap-12">
-          {/* Left */}
-          <div className="flex flex-1 flex-col gap-7 lg:pt-4">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#c0392b]/20 px-3 py-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#e74c3c]" />
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#f1ebe2]">
+function HeroSection() {
+  return (
+    <section className="relative pt-[72px] min-h-[753px] overflow-hidden" style={{ backgroundColor: "#052f31" }}>
+      <div className="max-w-[1320px] mx-auto px-[60px] pt-[72px] flex items-start gap-0 relative">
+        <div className="flex flex-col gap-[32px] w-[543px] shrink-0 relative z-10 mt-[32px]">
+          <div className="flex flex-col gap-[24px]">
+            <div className="inline-flex items-center gap-[8px] bg-[#1d4143] rounded-full px-[16px] h-[32px] w-fit">
+              <img src={plutoLogo} alt="" className="h-[13px] w-auto object-contain" />
+              <span className="text-[#f1ebe2] text-[14px]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>
                 Exclusive for Tamara Merchants
               </span>
-            </span>
-            <h1 className="text-[48px] font-extrabold leading-[1.1] tracking-tight text-[#f1ebe2] lg:text-[64px]">
-              Chaos Out.
-              <br />
-              <span className="font-['Libre_Caslon_Condensed',Helvetica] italic font-normal text-[#36dd76]">
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[#f1ebe2] text-[72px] leading-[1.05] tracking-[-1px]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800 }}>
+                Chaos Out.
+              </span>
+              <span className="text-[#36dd76] text-[72px] leading-[1.05] tracking-[-1px]" style={{ fontFamily: "'Libre Caslon Condensed', serif", fontStyle: "italic" }}>
                 Control In.
               </span>
-            </h1>
-            <p className="max-w-[480px] text-base font-medium leading-relaxed text-[#f1ebe2]/70 lg:text-lg">
-              Use compliant cards, automate expenses, limit team spend, track
-              receipts, sync your ERP and everything else — all powered by
-              Pluto, free for Tamara merchants.
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button
-                className="h-12 rounded-md bg-[#36dd76] px-8 text-base font-bold text-[#052f31] hover:bg-[#4be586]"
-                onClick={() => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" })}
-              >
-                Get Free Access
-              </Button>
-              <Button
-                variant="outline"
-                className="h-12 rounded-md border-white/20 bg-transparent px-8 text-base font-semibold text-[#f1ebe2] hover:bg-white/10"
-              >
-                Activate with Pluto
-              </Button>
-            </div>
-            <div className="flex items-center gap-3">
-              <img
-                className="h-6 w-auto object-contain"
-                alt="Tamara"
-                src="/figmaAssets/wordmark-gradient-1.png"
-              />
-              <span className="text-sm text-[#f1ebe2]/50">Official partner programme</span>
             </div>
           </div>
-          {/* Right – Dashboard mockup */}
-          <div className="relative flex-1 lg:min-h-[480px]">
-            <div className="relative ml-auto w-full max-w-[580px]">
-              {/* Laptop screen */}
-              <div className="relative w-full rounded-xl border border-white/10 bg-[#0d3335] p-4 shadow-2xl">
-                {/* Browser chrome */}
-                <div className="mb-3 flex items-center gap-2">
-                  <div className="h-2.5 w-2.5 rounded-full bg-red-400/60" />
-                  <div className="h-2.5 w-2.5 rounded-full bg-yellow-400/60" />
-                  <div className="h-2.5 w-2.5 rounded-full bg-green-400/60" />
-                  <div className="mx-2 h-5 flex-1 rounded-md bg-white/5 text-center text-[10px] leading-5 text-white/30">
-                    app.getpluto.co
-                  </div>
-                </div>
-                {/* Dashboard content */}
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="col-span-2 rounded-lg bg-[#1d4143] p-3">
-                    <p className="mb-2 text-xs font-medium text-[#f1ebe2]/50">Total Spend</p>
-                    <p className="text-2xl font-bold text-[#f1ebe2]">AED 128,450</p>
-                    <div className="mt-3 flex items-end gap-1">
-                      {[40, 65, 45, 80, 55, 90, 72, 85, 60, 95, 78, 100].map((h, i) => (
-                        <div
-                          key={i}
-                          className="flex-1 rounded-t bg-[#36dd76]/60"
-                          style={{ height: `${h * 0.5}px` }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <div className="flex-1 rounded-lg bg-[#1d4143] p-2">
-                      <p className="text-[10px] text-[#f1ebe2]/50">Cards</p>
-                      <p className="text-lg font-bold text-[#36dd76]">48</p>
-                    </div>
-                    <div className="flex-1 rounded-lg bg-[#1d4143] p-2">
-                      <p className="text-[10px] text-[#f1ebe2]/50">Teams</p>
-                      <p className="text-lg font-bold text-[#f1ebe2]">12</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-2 grid grid-cols-2 gap-2">
-                  {["Marketing", "Operations", "Sales", "Finance"].map((dept) => (
-                    <div key={dept} className="flex items-center justify-between rounded-lg bg-[#1d4143] px-3 py-2">
-                      <span className="text-xs text-[#f1ebe2]/70">{dept}</span>
-                      <span className="text-xs font-semibold text-[#36dd76]">↑ Active</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              {/* Phone */}
-              <div className="absolute -bottom-8 -right-4 w-28 rounded-[18px] border border-white/20 bg-[#052f31] p-2 shadow-xl lg:w-36">
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-[#f1ebe2]">Pluto</span>
-                  <div className="h-1.5 w-1.5 rounded-full bg-[#36dd76]" />
-                </div>
-                <div className="space-y-1.5">
-                  {["Lunch – AED 55", "Travel – AED 340", "Office – AED 120"].map((t) => (
-                    <div key={t} className="flex items-center gap-1.5 rounded-md bg-[#1d4143] p-1.5">
-                      <div className="h-4 w-4 rounded-full bg-[#36dd76]/30" />
-                      <span className="text-[9px] text-[#f1ebe2]/80">{t}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              {/* Card chip */}
-              <div className="absolute -left-4 bottom-12 w-24 rounded-xl bg-gradient-to-br from-[#1d4143] to-[#052f31] p-3 shadow-xl ring-1 ring-white/10 lg:w-28">
-                <div className="mb-3 flex justify-between">
-                  <div className="h-4 w-6 rounded-sm bg-yellow-300/80" />
-                  <span className="text-[10px] font-bold text-[#f1ebe2]/80">PLUTO</span>
-                </div>
-                <p className="text-[9px] text-[#f1ebe2]/50">•••• 4821</p>
-              </div>
+          <p className="text-white text-[20px] leading-[1.3] w-[543px]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 400 }}>
+            One platform for cards, approvals, automated receipts &amp; ERP sync. Built for UAE finance teams and completely free for Tamara merchants.
+          </p>
+          <div className="flex items-center gap-[12px]">
+            <button className="bg-[#fbd258] text-[#052f31] px-[24px] h-[48px] rounded-[6px] text-[16px] font-bold tracking-[-0.01em]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+              Sign up for free
+            </button>
+            <button className="border border-[#f1ebe2] text-[#f1ebe2] px-[24px] h-[48px] rounded-[6px] text-[16px] font-bold tracking-[-0.01em]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+              Book a Demo
+            </button>
+          </div>
+          <div className="flex items-center gap-[12px]">
+            <div className="flex items-center gap-[4px]">
+              {[1,2,3,4,5].map(i => (
+                <svg key={i} width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M7 1L8.854 5.168L13.5 5.617L10.2 8.555L11.196 13L7 10.5L2.804 13L3.8 8.555L0.5 5.617L5.146 5.168L7 1Z" fill="#FBD258"/>
+                </svg>
+              ))}
             </div>
+            <span className="text-[#f1ebe2] text-[14px]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>
+              4.8/5 on G2 · 150+ reviews
+            </span>
           </div>
         </div>
-
-        {/* ── Feature strip ── */}
-        <div className="mx-auto mt-20 max-w-[1280px]">
-          <div className="grid grid-cols-2 gap-6 border-t border-white/10 py-10 sm:grid-cols-5">
-            {heroFeatures.map((f) => (
-              <div key={f.label} className="flex flex-col items-center gap-3 text-center">
-                <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${f.iconBg}`}>
-                  <div className="h-5 w-5 rounded bg-white/60" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-[#f1ebe2]">{f.label}</p>
-                  <p className="mt-0.5 text-xs text-[#f1ebe2]/50">{f.sub}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="absolute right-0 top-0 w-[668px] h-[509px] mt-[31px]">
+          <img src={heroComposite} alt="Pluto dashboard" className="w-full h-full object-contain" />
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* ── ABOUT PLUTO ── */}
-      <section id="about" className="bg-[#052f31] px-6 py-20 lg:px-12 lg:py-28">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-16 lg:flex-row lg:items-center lg:gap-20">
-          {/* Left */}
-          <div className="flex flex-1 flex-col gap-8">
-            <h2 className="text-[40px] font-extrabold leading-tight tracking-tight text-[#f1ebe2] lg:text-[52px]">
-              About{" "}
-              <span className="font-['Libre_Caslon_Condensed',Helvetica] italic font-normal text-[#36dd76]">
-                Pluto
-              </span>
-            </h2>
-            <p className="max-w-[480px] text-base leading-relaxed text-[#f1ebe2]/70">
-              Pluto is the spend management platform built for UAE businesses.
-              Offering corporate cards, expense management, approvals, ERP
-              integrations, and more — all in one place.
+function FeaturesStrip() {
+  return (
+    <section className="w-full overflow-hidden" style={{ backgroundColor: "#052f31" }}>
+      <img src={featureStripImg} alt="Pluto features" className="w-full object-cover" style={{ maxWidth: "1440px", margin: "0 auto", display: "block" }} />
+    </section>
+  );
+}
+
+function AboutPluto() {
+  const tags = [
+    "Corporate Cards", "Expense Automation", "Approval Workflows", "Bill Payments",
+    "ERP Sync", "Pluto AI", "Reimbursements", "Petty Cash Tracking"
+  ];
+  const row1 = tags.slice(0, 4);
+  const row2 = tags.slice(4);
+
+  return (
+    <section className="relative min-h-[562px] overflow-hidden" style={{ backgroundColor: "#052f31" }}>
+      <div className="max-w-[1320px] mx-auto px-[60px] py-[80px] flex items-center gap-[144px]">
+        <div className="flex flex-col gap-[32px] w-[584px] shrink-0">
+          <div className="flex flex-col gap-[24px]">
+            <div className="text-[56px] leading-[1.05] tracking-[-0.5px]">
+              <span className="text-[#f1ebe2]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800 }}>About </span>
+              <span className="text-[#36dd76]" style={{ fontFamily: "'Libre Caslon Condensed', serif", fontStyle: "italic" }}>Pluto</span>
+            </div>
+            <p className="text-[#f1ebe2] text-[16px] leading-[1.3]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>
+              Pluto powers how UAE businesses manage spend. From programmable cards to automated reconciliation, we give finance teams the control and clarity they need to operate at scale.
             </p>
-            <div className="flex flex-wrap gap-2">
-              {aboutTags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-white/20 px-3 py-1 text-sm font-medium text-[#f1ebe2]/80"
-                >
+          </div>
+          <div className="flex flex-col gap-[12px]">
+            <div className="flex flex-wrap gap-[12px]">
+              {row1.map(tag => (
+                <span key={tag} className="border border-[#f1ebe2] rounded-full px-[12px] py-[6px] text-[#f1ebe2] text-[14px] font-bold tracking-[-0.01em] whitespace-nowrap" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-[12px]">
+              {row2.map(tag => (
+                <span key={tag} className="border border-[#f1ebe2] rounded-full px-[12px] py-[6px] text-[#f1ebe2] text-[14px] font-bold tracking-[-0.01em] whitespace-nowrap" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
                   {tag}
                 </span>
               ))}
             </div>
           </div>
-          {/* Right – awards + payment cards */}
-          <div className="flex flex-1 flex-col gap-4">
-            <div className="rounded-xl border border-white/10 bg-[#1d4143] p-6">
-              <div className="mb-4 flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#f1ebe2]/70">Recognised by</span>
-              </div>
-              <div className="flex gap-4">
-                {["Top 50", "Top 100", "Best FinTech"].map((award) => (
-                  <div
-                    key={award}
-                    className="flex flex-1 flex-col items-center gap-2 rounded-lg border border-white/10 p-3 text-center"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-yellow-400/50 bg-yellow-400/10">
-                      <span className="text-lg">🏆</span>
-                    </div>
-                    <span className="text-xs font-semibold text-[#f1ebe2]/70">{award}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-xl border border-white/10 bg-[#1d4143] p-4">
-                <p className="mb-3 text-xs text-[#f1ebe2]/50">Accepted cards</p>
-                <div className="flex gap-2">
-                  <div className="h-7 w-10 rounded bg-white/10 flex items-center justify-center text-[10px] font-bold text-white/70">AMEX</div>
-                  <div className="h-7 w-10 rounded bg-white/10 flex items-center justify-center text-[10px] font-bold text-white/70">VISA</div>
-                  <div className="flex h-7 w-10 items-center justify-center rounded bg-white/10">
-                    <div className="relative">
-                      <div className="h-4 w-4 rounded-full bg-red-400/70" />
-                      <div className="absolute -right-1.5 top-0 h-4 w-4 rounded-full bg-orange-400/70" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-[#1d4143] p-4">
-                <p className="mb-1 text-xs text-[#f1ebe2]/50">Card issuance</p>
-                <p className="text-sm font-semibold text-[#f1ebe2]">Physical &amp; Virtual</p>
-                <p className="text-xs text-[#36dd76]">Instant activation</p>
-              </div>
-            </div>
-          </div>
         </div>
-      </section>
-
-      {/* ── FREE FOR TAMARA MERCHANTS ── */}
-      <section className="bg-[#f1ebe2] px-6 py-20 lg:px-12 lg:py-28">
-        <div className="mx-auto max-w-[1280px]">
-          <div className="mb-14 text-center">
-            <p className="font-['Libre_Caslon_Condensed',Helvetica] text-[20px] italic text-[#052f31]/60">
-              Free for
-            </p>
-            <h2 className="text-[48px] font-extrabold leading-tight tracking-tight text-[#052f31] lg:text-[60px]">
-              Tamara Merchants.
-            </h2>
-            <p className="mx-auto mt-4 max-w-[540px] text-base text-[#052f31]/60">
-              Tamara merchants get full access to Pluto completely free.
-              No hidden fees, no credit card required, no contracts.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Free card */}
-            <div className="rounded-2xl bg-[#052f31] p-8 shadow-xl">
-              <div className="mb-6 flex items-center justify-between">
-                <span className="rounded-full bg-[#36dd76] px-4 py-1 text-sm font-bold text-[#052f31]">
-                  FREE
-                </span>
-                <span className="text-sm text-[#f1ebe2]/50">with Pluto × Tamara</span>
-              </div>
-              <p className="mb-2 text-sm text-[#f1ebe2]/60">Tamara merchants pay</p>
-              <p className="mb-8 text-4xl font-extrabold text-[#36dd76]">AED 0 <span className="text-base font-normal text-[#f1ebe2]/40">/month</span></p>
-              <ul className="space-y-3">
-                {freeFeatures.map((feat) => (
-                  <li key={feat} className="flex items-center gap-3">
-                    <Check className="h-4 w-4 flex-shrink-0 text-[#36dd76]" />
-                    <span className="text-sm text-[#f1ebe2]/80">{feat}</span>
-                  </li>
-                ))}
-              </ul>
-              <Button
-                className="mt-8 h-12 w-full rounded-md bg-[#36dd76] text-sm font-bold text-[#052f31] hover:bg-[#4be586]"
-                onClick={() => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" })}
-              >
-                Get started for free
-              </Button>
-            </div>
-            {/* Paid card */}
-            <div className="rounded-2xl border-2 border-[#052f31]/10 bg-white/60 p-8 shadow-sm">
-              <div className="mb-6 flex items-center justify-between">
-                <span className="rounded-full border border-[#052f31]/20 px-4 py-1 text-sm font-semibold text-[#052f31]/50">
-                  Regular Pricing
-                </span>
-              </div>
-              <p className="mb-2 text-sm text-[#052f31]/50">Others pay</p>
-              <p className="mb-8 text-4xl font-extrabold text-[#052f31]">
-                AED 3,500<span className="text-base font-normal text-[#052f31]/40">+/month</span>
-              </p>
-              <ul className="space-y-3">
-                {paidFeatures.map((feat, i) => {
-                  const isObj = typeof feat === "object";
-                  const text = isObj ? feat.text : feat;
-                  const blocked = isObj ? feat.blocked : false;
-                  return (
-                    <li key={i} className="flex items-center gap-3">
-                      {blocked ? (
-                        <X className="h-4 w-4 flex-shrink-0 text-red-400" />
-                      ) : (
-                        <Check className="h-4 w-4 flex-shrink-0 text-[#052f31]/30" />
-                      )}
-                      <span className={`text-sm ${blocked ? "text-[#052f31]/30 line-through" : "text-[#052f31]/60"}`}>
-                        {text}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-              <div className="mt-8 flex h-12 items-center justify-center rounded-md border-2 border-[#052f31]/10 text-sm font-semibold text-[#052f31]/30">
-                Contact sales
-              </div>
-            </div>
-          </div>
+        <div className="flex-1">
+          <img src={aboutPlutoRightImg} alt="Pluto reviews and awards" className="w-full h-auto object-contain" />
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* ── THE CHAOS BEFORE PLUTO ── */}
-      <section className="bg-[#f1ebe2] px-6 py-20 lg:px-12 lg:py-28">
-        <div className="mx-auto max-w-[1280px]">
-          <h2 className="mb-14 text-[40px] font-extrabold leading-tight tracking-tight text-[#052f31] lg:text-[52px]">
-            The Chaos before{" "}
-            <span className="font-['Libre_Caslon_Condensed',Helvetica] italic font-normal text-[#36dd76]">
-              Pluto
-            </span>
-          </h2>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Before */}
-            <div className="rounded-2xl border border-[#052f31]/10 bg-[#fde8e8]/40 p-8">
-              <span className="mb-6 inline-block rounded-full bg-[#f87b6e]/20 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#c0392b]">
-                Before
-              </span>
-              <h3 className="mb-4 font-['Libre_Caslon_Condensed',Helvetica] text-[26px] font-bold italic leading-tight text-[#052f31]">
-                OTP sharing, petty cash vouchers, email approvals, overspending…
-              </h3>
-              {/* Chat mockup */}
-              <div className="mt-6 space-y-2.5 rounded-xl bg-white/60 p-4">
-                {[
-                  { from: "Sarah", msg: "Can you share the card OTP?", time: "9:02 AM" },
-                  { from: "Finance", msg: "Approved – keep the receipt!", time: "9:04 AM" },
-                  { from: "Ahmed", msg: "I used my personal card again 😔", time: "9:18 AM" },
-                  { from: "Manager", msg: "Why did we overspend last month?", time: "11:30 AM" },
-                ].map((msg) => (
-                  <div key={msg.from + msg.time} className="flex items-start gap-2.5">
-                    <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#052f31]/10 text-[10px] font-bold text-[#052f31]">
-                      {msg.from[0]}
-                    </div>
-                    <div className="flex-1 rounded-xl rounded-tl-none bg-[#052f31]/5 px-3 py-2">
-                      <p className="text-[11px] font-semibold text-[#052f31]/60">{msg.from}</p>
-                      <p className="text-xs text-[#052f31]">{msg.msg}</p>
-                    </div>
-                    <span className="text-[10px] text-[#052f31]/30">{msg.time}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            {/* After */}
-            <div className="rounded-2xl border border-[#052f31]/10 bg-[#e8f8ee]/40 p-8">
-              <span className="mb-6 inline-block rounded-full bg-[#36dd76]/30 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#1a7a3e]">
-                After
-              </span>
-              <h3 className="mb-4 font-['Libre_Caslon_Condensed',Helvetica] text-[26px] font-bold italic leading-tight text-[#052f31]">
-                Your expenses, reports, and team spending — all in one centralized system.
-              </h3>
-              {/* Phone mockup */}
-              <div className="mt-6 flex justify-center">
-                <div className="w-48 rounded-[28px] border-2 border-[#052f31]/10 bg-[#052f31] p-4">
-                  <div className="mb-3 flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#f1ebe2]">Pluto</span>
-                    <div className="h-2 w-2 rounded-full bg-[#36dd76]" />
-                  </div>
-                  <div className="mb-3 rounded-lg bg-[#1d4143] p-3">
-                    <p className="text-[10px] text-[#f1ebe2]/50">This month</p>
-                    <p className="text-lg font-bold text-[#36dd76]">AED 24,200</p>
-                    <p className="text-[10px] text-[#f1ebe2]/50">12% under budget ✓</p>
-                  </div>
-                  {[
-                    { name: "Marketing", amount: "8,400", pct: 70 },
-                    { name: "Operations", amount: "12,100", pct: 50 },
-                    { name: "Sales", amount: "3,700", pct: 30 },
-                  ].map((item) => (
-                    <div key={item.name} className="mb-2">
-                      <div className="flex justify-between text-[10px] text-[#f1ebe2]/70">
-                        <span>{item.name}</span>
-                        <span>AED {item.amount}</span>
-                      </div>
-                      <div className="mt-1 h-1 w-full rounded-full bg-white/10">
-                        <div
-                          className="h-1 rounded-full bg-[#36dd76]"
-                          style={{ width: `${item.pct}%` }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+function Pricing() {
+  const enterpriseFeatures = [
+    { text: "Up to 50 users", included: true },
+    { text: "Unlimited virtual cards", included: true },
+    { text: "50 physical cards", included: true },
+    { text: "Cards · Bills · Reimbursements", included: true },
+    { text: "Approval workflows", included: true },
+    { text: "Pluto AI & receipt automation", included: true },
+    { text: "Automated ERP & accounting sync", included: true },
+    { text: "Dedicated Pluto Account Manager", included: true },
+    { text: "ISO 27001 & PCI DSS Level 1", included: true },
+  ];
+  const standardFeatures = [
+    { text: "Up to 50 users", included: true },
+    { text: "Unlimited virtual cards", included: false },
+    { text: "Up to 5 physical cards", included: true },
+    { text: "Cards · Bills · Reimbursements", included: true },
+    { text: "Approval workflows", included: true },
+    { text: "AI receipt processing", included: true },
+    { text: "Automated ERP sync", included: true },
+    { text: "Dedicated Account Manager", included: true },
+    { text: "ISO 27001 & PCI DSS Level 1", included: false },
+  ];
 
-      {/* ── EXTENDING TAMARA WITH PLUTO ── */}
-      <section className="bg-[#052f31] px-6 py-20 lg:px-12 lg:py-28">
-        <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-16">
-          <div className="flex w-full max-w-[929px] flex-col items-center gap-[58px] text-center">
-            <header className="flex items-center gap-[33.27px]">
-              <img className="h-[32.61px] w-[115.98px]" alt="Pluto logo" src="/figmaAssets/pluto-logo.png" />
-              <img className="h-[39.92px] w-[1.17px]" alt="Line" src="/figmaAssets/line-233.svg" />
-              <img className="h-[36.02px] w-[111.1px] object-cover" alt="Wordmark gradient" src="/figmaAssets/wordmark-gradient-1.png" />
-            </header>
-            <div className="flex w-full flex-col items-center justify-center gap-6">
-              <Badge className="inline-flex h-8 items-center justify-center gap-3 rounded-[90px] bg-[#1d4143] px-4 py-1 text-[#f1ebe2] hover:bg-[#1d4143]">
-                <span className="relative h-[13.39px] w-7">
-                  <span className="absolute left-[15px] top-0 h-[13px] w-[13px] rounded-[6.7px] bg-[#f1ebe2]" />
-                  <img className="absolute left-px top-0 h-[13px] w-[13px]" alt="Subtract" src="/figmaAssets/subtract.svg" />
-                </span>
-                <span className="text-sm font-medium">Exclusive for Tamara Merchants</span>
-              </Badge>
-              <h2 className="w-full text-center text-[40px] font-normal leading-[44px] tracking-[0] text-transparent md:text-[48px] md:leading-[52px] lg:text-[56px] lg:leading-[56px]">
-                <span className="font-['Inter_Tight',Helvetica] font-extrabold text-[#f1ebe2]">
-                  Extending&nbsp;&nbsp;Tamara{" "}
-                </span>
-                <span className="font-['Libre_Caslon_Condensed',Helvetica] italic text-[#36dd76]">
-                  With Pluto
-                </span>
-                <span className="font-['Libre_Caslon_Condensed',Helvetica] italic text-[#36dd76]">.</span>
-              </h2>
-              <p className="w-full max-w-[793px] text-base font-medium leading-relaxed text-[#f1ebe2]">
-                Get full spend control, real-time visibility, and smart automation
-                - all powered by Pluto, at no cost.
-              </p>
-              <Button
-                className="h-auto min-h-12 rounded-md bg-[#36dd76] px-10 py-[15px] text-base font-bold text-[#052f31] hover:bg-[#4be586]"
-                onClick={() => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" })}
-              >
-                Get started for free
-              </Button>
-            </div>
+  return (
+    <section className="py-[106px]" style={{ backgroundColor: "#f8f6f1" }}>
+      <div className="max-w-[1148px] mx-auto px-[8px]">
+        <div className="flex flex-col gap-[16px] items-center mb-[74px]">
+          <div className="text-[56px] leading-[1.05] text-center" style={{ color: "#052f31" }}>
+            <div style={{ fontFamily: "'Libre Caslon Condensed', serif", fontStyle: "italic" }}>Free for</div>
+            <div style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800, fontStyle: "italic" }}>Tamara Merchants.</div>
           </div>
-          <div className="flex w-full flex-col items-start gap-16">
-            <div className="grid w-full grid-cols-1 gap-x-[26px] gap-y-[38px] lg:grid-cols-2">
-              {featureCards.map((card) => (
-                <Card key={card.title} className="border-0 rounded-none bg-[#1d4143] shadow-none">
-                  <CardContent className="flex h-full flex-col items-start gap-5 px-[21px] py-[25px] sm:px-10 sm:py-[43px]">
-                    <div className={`relative flex h-[42px] w-[42px] items-center justify-center ${card.iconBg}`}>
-                      <img className="h-[52.38%] w-[52.38%]" alt="Icon" src={card.iconSrc} />
-                    </div>
-                    <div className="flex w-full flex-col items-start gap-2">
-                      <h3 className="font-['Inter_Tight',Helvetica] text-[24px] font-semibold leading-[28.8px] tracking-[0] text-[#f1ebe2]">
-                        {card.title}
-                      </h3>
-                      <p className="font-['Inter_Tight',Helvetica] text-base font-normal leading-[19.2px] tracking-[0] text-[#f1ebe2]">
-                        {card.description}
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-            <footer className="flex w-full flex-col items-center gap-1 text-center">
-              <p className="font-['Inter_Tight',Helvetica] text-[32px] font-bold italic leading-[49.9px] tracking-[0] text-[#4be586]">
-                Exclusive for Tamara merchants completely free.
-              </p>
-              <p className="font-['Inter_Tight',Helvetica] text-[32px] font-medium leading-[49.9px] tracking-[0] text-[#f1ebe2]">
-                No extra fees. Just smarter finance.
-              </p>
-            </footer>
-          </div>
-        </div>
-      </section>
-
-      {/* ── EVERYTHING YOU NEED. OUR PLATFORM. ── */}
-      <section id="platform" className="bg-[#f1ebe2] px-6 py-20 lg:px-12 lg:py-28">
-        <div className="mx-auto max-w-[1280px]">
-          <div className="mb-14 text-center">
-            <h2 className="text-[44px] font-extrabold leading-tight tracking-tight text-[#052f31] lg:text-[56px]">
-              Everything you need.
-              <br />
-              <span className="font-['Libre_Caslon_Condensed',Helvetica] italic font-normal text-[#36dd76]">
-                Our Platform.
-              </span>
-            </h2>
-          </div>
-          {/* Tabs */}
-          <div className="mb-10 flex flex-wrap justify-center gap-2">
-            {platformTabs.map((tab, i) => (
-              <button
-                key={tab.label}
-                onClick={() => setActiveTab(i)}
-                className={`rounded-full px-5 py-2 text-sm font-semibold transition-all ${
-                  activeTab === i
-                    ? "bg-[#052f31] text-[#f1ebe2]"
-                    : "bg-[#052f31]/10 text-[#052f31]/60 hover:bg-[#052f31]/20"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-          {/* Tab content */}
-          <div className="grid grid-cols-1 gap-10 rounded-2xl border border-[#052f31]/10 bg-white/50 p-8 lg:grid-cols-2">
-            <div className="flex flex-col justify-center gap-6">
-              <h3 className="text-[28px] font-extrabold leading-tight text-[#052f31] lg:text-[34px]">
-                {platformTabs[activeTab].title}
-              </h3>
-              <ul className="space-y-3">
-                {platformTabs[activeTab].features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-3">
-                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#36dd76]" />
-                    <span className="text-sm leading-relaxed text-[#052f31]/70">{feat}</span>
-                  </li>
-                ))}
-              </ul>
-              <Button
-                className="w-fit rounded-md bg-[#052f31] px-6 text-sm font-bold text-[#f1ebe2] hover:bg-[#1d4143]"
-                onClick={() => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" })}
-              >
-                Get started free <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </div>
-            {/* Platform mockup */}
-            <div className="flex items-center justify-center">
-              <div className="w-full max-w-[400px] rounded-xl border border-[#052f31]/10 bg-[#052f31] p-5 shadow-lg">
-                <div className="mb-4 flex items-center gap-2 text-[#f1ebe2]/50 text-xs">
-                  <div className="h-2 w-2 rounded-full bg-[#36dd76]" />
-                  <span>{platformTabs[activeTab].label}</span>
-                </div>
-                <div className="space-y-2">
-                  {[1, 2, 3, 4].map((row) => (
-                    <div key={row} className="flex items-center gap-3 rounded-lg bg-[#1d4143] px-3 py-2.5">
-                      <div className="h-7 w-7 rounded-full bg-[#36dd76]/20 flex items-center justify-center">
-                        <Check className="h-3 w-3 text-[#36dd76]" />
-                      </div>
-                      <div className="flex-1">
-                        <div className={`h-2 rounded bg-white/20 ${row % 2 === 0 ? "w-3/4" : "w-1/2"}`} />
-                      </div>
-                      <div className="h-2 w-12 rounded bg-[#36dd76]/30" />
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 grid grid-cols-3 gap-2">
-                  {["Cards", "Spend", "Reports"].map((item) => (
-                    <div key={item} className="rounded-lg bg-[#1d4143] p-2.5 text-center">
-                      <p className="text-[10px] text-[#f1ebe2]/40">{item}</p>
-                      <div className="mt-1.5 h-2 w-full rounded bg-white/10" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── TRUSTED BY UAE'S LEADING COMPANIES ── */}
-      <section id="trusted" className="bg-[#052f31] px-6 py-20 lg:px-12 lg:py-28">
-        <div className="mx-auto max-w-[1280px]">
-          <div className="mb-14 text-center">
-            <h2 className="text-[40px] font-extrabold leading-tight tracking-tight text-[#f1ebe2] lg:text-[52px]">
-              Trusted by{" "}
-              <span className="font-['Libre_Caslon_Condensed',Helvetica] italic font-normal text-[#36dd76]">
-                UAE's Leading Companies
-              </span>
-            </h2>
-            <p className="mt-3 text-base font-medium text-[#f1ebe2]/60">See Pluto in action</p>
-          </div>
-          {/* Logo rows */}
-          <div className="mb-14 space-y-6">
-            <div className="grid grid-cols-4 gap-4 sm:grid-cols-7">
-              {companyLogos.slice(0, 7).map((name) => (
-                <div
-                  key={name}
-                  className="flex h-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 px-3"
-                >
-                  <span className="text-xs font-semibold text-[#f1ebe2]/50">{name}</span>
-                </div>
-              ))}
-            </div>
-            <div className="grid grid-cols-4 gap-4 sm:grid-cols-7">
-              {companyLogos.slice(7, 14).map((name) => (
-                <div
-                  key={name}
-                  className="flex h-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 px-3"
-                >
-                  <span className="text-xs font-semibold text-[#f1ebe2]/50">{name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          {/* Stats */}
-          <div className="mb-20 grid grid-cols-1 gap-8 border-t border-white/10 pt-14 sm:grid-cols-3">
-            {stats.map((stat) => (
-              <div key={stat.value} className="text-center">
-                <p className="font-['Libre_Caslon_Condensed',Helvetica] text-[52px] font-bold italic text-[#36dd76]">
-                  {stat.value}
-                </p>
-                <div className="mx-auto mt-2 h-px w-16 bg-white/20" />
-                <p className="mt-2 text-sm text-[#f1ebe2]/60">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-          {/* Testimonial */}
-          <div className="rounded-2xl bg-[#1d4143] p-8 lg:p-12">
-            <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:gap-12">
-              <div className="relative flex gap-3">
-                <div className="h-32 w-24 flex-shrink-0 overflow-hidden rounded-xl bg-[#052f31]">
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1d4143] to-[#052f31]">
-                    <div className="h-12 w-12 rounded-full bg-[#36dd76]/30 text-center leading-[48px] text-2xl">
-                      👤
-                    </div>
-                  </div>
-                </div>
-                <div className="flex h-32 w-24 flex-shrink-0 overflow-hidden rounded-xl bg-[#052f31] opacity-60">
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1d4143] to-[#052f31]">
-                    <div className="h-12 w-12 rounded-full bg-white/10 text-2xl text-center leading-[48px]">
-                      👤
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="flex-1">
-                <p className="mb-4 text-base italic leading-relaxed text-[#f1ebe2]/80">
-                  "Pluto has completely transformed how we manage company spending. Our
-                  finance team saves hours every week, and we have full visibility across
-                  all departments. The integration with our ERP was seamless."
-                </p>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="font-semibold text-[#f1ebe2]">Ahmed Al-Rashidi</p>
-                    <p className="text-sm text-[#f1ebe2]/50">CFO, Regional Trading Group</p>
-                  </div>
-                  <Button
-                    variant="outline"
-                    className="border-white/20 bg-transparent text-sm text-[#f1ebe2] hover:bg-white/10"
-                  >
-                    Watch story
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── GET FREE ACCESS ── */}
-      <section id="form" className="bg-[#052f31] px-6 py-20 lg:px-12 lg:py-28">
-        <div className="mx-auto max-w-[640px] text-center">
-          <h2 className="mb-3 text-[40px] font-extrabold leading-tight tracking-tight text-[#f1ebe2] lg:text-[52px]">
-            Get{" "}
-            <span className="font-['Libre_Caslon_Condensed',Helvetica] italic font-normal text-[#36dd76]">
-              Free Access
-            </span>
-          </h2>
-          <p className="mb-10 text-base text-[#f1ebe2]/60">
-            Built exclusively for you as a Tamara merchant. Sign up now.
+          <p className="text-[#052f31] text-[16px] leading-[1.3] text-center max-w-[677px]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>
+            Choose the plan that fits where your business is today. Both include free onboarding, free priority support, and a dedicated account manager worth $420 alone.
           </p>
-          <div className="rounded-2xl bg-[#1d4143] p-8 text-left">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-[#f1ebe2]/60">First name</label>
-                <input
-                  type="text"
-                  placeholder="First"
-                  value={formData.firstName}
-                  onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                  className="h-11 rounded-lg border border-white/10 bg-[#052f31] px-3 text-sm text-[#f1ebe2] placeholder-[#f1ebe2]/30 outline-none focus:ring-1 focus:ring-[#36dd76]/50"
-                />
+        </div>
+
+        <div className="flex gap-[24px] items-start" style={{ backgroundColor: "#f1ebe2", padding: "40px 32px 40px" }}>
+          <div className="flex-1 min-h-[806px] overflow-hidden relative p-[32px] flex flex-col" style={{ backgroundColor: "#052f31" }}>
+            <div className="flex items-start justify-between mb-[40px]">
+              <div className="flex flex-col gap-[4px]">
+                <span className="text-[#9a9793] text-[14px] leading-[1.05]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>Enterprise Plan</span>
+                <div className="flex items-end gap-[4px]">
+                  <span className="text-[#f1ebe2] text-[36px] leading-[1.05]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800 }}>FREE</span>
+                </div>
               </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-[#f1ebe2]/60">Last name</label>
-                <input
-                  type="text"
-                  placeholder="Last"
-                  value={formData.lastName}
-                  onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                  className="h-11 rounded-lg border border-white/10 bg-[#052f31] px-3 text-sm text-[#f1ebe2] placeholder-[#f1ebe2]/30 outline-none focus:ring-1 focus:ring-[#36dd76]/50"
-                />
+              <div className="bg-[#fbd258] rounded-full px-[16px] h-[32px] flex items-center">
+                <span className="text-[#052f31] text-[14px] font-bold" style={{ fontFamily: "'Inter Tight', sans-serif" }}>For Tamara Merchants</span>
               </div>
             </div>
-            <div className="mt-4 flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-[#f1ebe2]/60">Email</label>
-              <input
-                type="email"
-                placeholder="Work email address"
-                className="h-11 rounded-lg border border-white/10 bg-[#052f31] px-3 text-sm text-[#f1ebe2] placeholder-[#f1ebe2]/30 outline-none focus:ring-1 focus:ring-[#36dd76]/50"
-              />
+            <div className="mb-[32px]">
+              <span className="text-[#9a9793] text-[14px] font-bold tracking-[0.1em] uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>Includes</span>
             </div>
-            <div className="mt-4 flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-[#f1ebe2]/60">Company</label>
-              <input
-                type="text"
-                placeholder="Company name"
-                value={formData.company}
-                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                className="h-11 rounded-lg border border-white/10 bg-[#052f31] px-3 text-sm text-[#f1ebe2] placeholder-[#f1ebe2]/30 outline-none focus:ring-1 focus:ring-[#36dd76]/50"
-              />
+            <div className="flex flex-col gap-[20px]">
+              {enterpriseFeatures.map((f) => (
+                <div key={f.text} className="flex items-center gap-[12px]">
+                  <div className="w-[20px] h-[20px] rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#36dd76" }}>
+                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                      <path d="M1 4L3.5 6.5L9 1" stroke="#052f31" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </div>
+                  <span className="text-[#f1ebe2] text-[16px] leading-[1.3]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>{f.text}</span>
+                </div>
+              ))}
             </div>
-            <div className="mt-4 flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-[#f1ebe2]/60">Phone number</label>
-              <input
-                type="tel"
-                placeholder="+971 50 000 0000"
-                value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="h-11 rounded-lg border border-white/10 bg-[#052f31] px-3 text-sm text-[#f1ebe2] placeholder-[#f1ebe2]/30 outline-none focus:ring-1 focus:ring-[#36dd76]/50"
-              />
+            <div className="mt-auto pt-[40px]">
+              <button className="w-full bg-[#fbd258] text-[#052f31] h-[48px] rounded-[6px] text-[16px] font-bold" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                Sign up for free
+              </button>
             </div>
-            <Button className="mt-6 h-12 w-full rounded-md bg-[#36dd76] text-sm font-bold text-[#052f31] hover:bg-[#4be586]">
-              Claim your free access now
-            </Button>
-            <p className="mt-3 text-center text-xs text-[#f1ebe2]/30">
-              By signing up, you agree to our{" "}
-              <a href="#" className="underline hover:text-[#f1ebe2]/60">
-                Privacy Policy
-              </a>{" "}
-              and{" "}
-              <a href="#" className="underline hover:text-[#f1ebe2]/60">
-                Terms of Service
-              </a>
-              .
+          </div>
+
+          <div className="flex-1 min-h-[806px] overflow-hidden relative p-[32px] flex flex-col" style={{ backgroundColor: "#e8e2d8" }}>
+            <div className="flex items-start justify-between mb-[40px]">
+              <div className="flex flex-col gap-[4px]">
+                <span className="text-[#9a9793] text-[14px] leading-[1.05]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>Standard Market Price</span>
+                <div className="flex items-end gap-[8px]">
+                  <span className="text-[#052f31] text-[36px] leading-[1.05]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800 }}>AED 3,500+</span>
+                  <span className="text-[#9a9793] text-[16px] mb-[4px]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>/month</span>
+                </div>
+              </div>
+            </div>
+            <div className="mb-[32px]">
+              <span className="text-[#9a9793] text-[14px] font-bold tracking-[0.1em] uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>Includes</span>
+            </div>
+            <div className="flex flex-col gap-[20px]">
+              {standardFeatures.map((f) => (
+                <div key={f.text} className="flex items-center gap-[12px]">
+                  {f.included ? (
+                    <div className="w-[20px] h-[20px] rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#36dd76" }}>
+                      <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                        <path d="M1 4L3.5 6.5L9 1" stroke="#052f31" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </div>
+                  ) : (
+                    <div className="w-[20px] h-[20px] rounded-full bg-[#ff8887] flex items-center justify-center shrink-0">
+                      <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                        <path d="M1 1L7 7M7 1L1 7" stroke="#052f31" strokeWidth="1.5" strokeLinecap="round"/>
+                      </svg>
+                    </div>
+                  )}
+                  <span className={`text-[16px] leading-[1.3] ${f.included ? "text-[#052f31]" : "text-[#9a9793] line-through"}`} style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>{f.text}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-auto pt-[40px]">
+              <button className="w-full border-2 border-[#052f31]/20 text-[#052f31] h-[48px] rounded-[6px] text-[16px] font-bold" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                Book a Demo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ChaosSection() {
+  return (
+    <section className="py-[72px] px-[60px]" style={{ backgroundColor: "#f8f6f1" }}>
+      <div className="max-w-[1320px] mx-auto">
+        <h2 className="text-[56px] leading-[1.05] mb-[48px]" style={{ color: "#052f31", fontFamily: "'Inter Tight', sans-serif", fontWeight: 800, fontStyle: "italic" }}>
+          The Chaos before{" "}
+          <span style={{ fontFamily: "'Libre Caslon Condensed', serif", fontStyle: "italic" }}>Pluto</span>
+        </h2>
+        <div className="flex gap-[24px]">
+          <div className="flex-1 overflow-hidden relative" style={{ backgroundColor: "#f1ebe2", minHeight: "670px" }}>
+            <div className="absolute top-[24px] left-[24px]">
+              <span className="bg-[#ff8887] text-[#052f31] text-[14px] font-bold px-[12px] py-[6px] rounded-full" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                The Old Way
+              </span>
+            </div>
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[307px]">
+              <img src={chaosPhoneScreen} alt="Before Pluto" className="w-full object-cover" style={{ maxHeight: "629px" }} />
+            </div>
+          </div>
+
+          <div className="flex-1 overflow-hidden relative" style={{ backgroundColor: "#052f31", minHeight: "670px" }}>
+            <div className="absolute top-[24px] left-[24px]">
+              <span className="bg-[#36dd76] text-[#052f31] text-[14px] font-bold px-[15px] py-[6px] rounded-full" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                Now with Pluto
+              </span>
+            </div>
+            <img src={chaosAfterCard} alt="Now with Pluto" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ExtendingSection() {
+  const features = [
+    {
+      icon: iconMoney,
+      title: "Full access to Pluto's product suite",
+      description: "Cards, bills, reimbursements, AI, ERP sync — all included. No feature limits.",
+      iconBg: "#fde9ac",
+    },
+    {
+      icon: iconGraph,
+      title: "Real-time spend tracking & control",
+      description: "Know exactly what's been spent, by whom, before month end.",
+      iconBg: "#aff1c8",
+    },
+    {
+      icon: iconMessage,
+      title: "Highest cashback on every spend",
+      description: "2% uncapped FX + up to 1% domestic. Earn while your team spends.",
+      iconBg: "#ffc398",
+    },
+    {
+      icon: iconBriefcase,
+      title: "Dedicated support, end to end",
+      description: "A dedicated Pluto Account Manager from day one. Onboarding included.",
+      iconBg: "#aff1c8",
+    },
+  ];
+
+  return (
+    <section className="py-[114px]" style={{ backgroundColor: "#052f31" }}>
+      <div className="max-w-[1322px] mx-auto px-[60px] flex flex-col gap-[74px] items-center">
+        <div className="flex flex-col gap-[58px] items-center w-[929px]">
+          <div className="flex items-center gap-[24px]">
+            <img src={plutoLogo} alt="Pluto" className="h-[28px] w-auto object-contain" />
+            <div className="w-px h-[32px] bg-white/20" />
+            <img src={tamaraWordmark} alt="Tamara" className="h-[28px] w-auto object-contain" />
+          </div>
+          <div className="flex flex-col gap-[24px] items-center text-center">
+            <div className="inline-flex items-center gap-[8px] bg-[#1d4143] rounded-full px-[16px] h-[32px]">
+              <img src={plutoLogo} alt="" className="h-[13px] w-auto object-contain" />
+              <span className="text-[#f1ebe2] text-[14px]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>
+                Exclusive for Tamara Merchants
+              </span>
+            </div>
+            <div className="text-[56px] leading-[1.05] text-center">
+              <span className="text-[#f1ebe2]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800 }}>Extending  Tamara </span>
+              <span className="text-[#36dd76]" style={{ fontFamily: "'Libre Caslon Condensed', serif", fontStyle: "italic" }}>with Pluto</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="w-full flex flex-col gap-[40px]">
+          <div className="grid grid-cols-2 gap-[24px]">
+            {features.map((f) => (
+              <div key={f.title} className="p-[40px] flex flex-col gap-[20px]" style={{ backgroundColor: "#1d4143" }}>
+                <div className="w-[42px] h-[42px] rounded-[10px] flex items-center justify-center" style={{ backgroundColor: f.iconBg }}>
+                  <img src={f.icon} alt="" className="w-[24px] h-[24px] object-contain" />
+                </div>
+                <div className="flex flex-col gap-[8px]">
+                  <h3 className="text-[#f1ebe2] text-[24px] leading-[1.2]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 600 }}>
+                    {f.title}
+                  </h3>
+                  <p className="text-[#f1ebe2]/80 text-[16px] leading-[1.3]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 400 }}>
+                    {f.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <p className="text-[#4ce586] text-[32px] leading-[1.56]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 700, fontStyle: "italic" }}>
+              Exclusive for Tamara merchants completely free.
+            </p>
+            <p className="text-[#f1ebe2] text-[32px] leading-[1.56]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>
+              No extra fees. Just smarter finance.
             </p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* ── FOOTER ── */}
-      <footer className="border-t border-white/10 bg-[#052f31] px-6 py-10 lg:px-12">
-        <div className="mx-auto max-w-[1280px]">
-          <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-            <div className="flex items-center gap-5">
-              <img className="h-7 w-auto" alt="Pluto logo" src="/figmaAssets/pluto-logo.png" />
-              <img className="h-6 w-[1px]" alt="Line" src="/figmaAssets/line-233.svg" />
-              <img className="h-6 w-auto object-contain" alt="Tamara" src="/figmaAssets/wordmark-gradient-1.png" />
-            </div>
-            <nav className="flex flex-wrap gap-6">
-              {["About", "Contact", "Blog", "Privacy"].map((link) => (
-                <a key={link} href="#" className="text-sm text-[#f1ebe2]/50 hover:text-[#f1ebe2] transition-colors">
-                  {link}
-                </a>
-              ))}
-            </nav>
-            <div className="flex gap-3">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-sm font-semibold text-[#f1ebe2]/60 hover:bg-white/10 hover:text-[#f1ebe2]"
-              >
-                Log in
-              </Button>
-              <Button
-                size="sm"
-                className="rounded-md bg-[#36dd76] text-sm font-bold text-[#052f31] hover:bg-[#4be586]"
-                onClick={() => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" })}
-              >
-                Get Free Access
-              </Button>
+function PlatformSection() {
+  const features = [
+    "Issue unlimited virtual and physical cards instantly",
+    "Set merchant-level blocks, spend limits, and approval workflows",
+    "Real-time visibility into every transaction — no waiting for EOD",
+    "Freeze, unfreeze, or cancel cards in seconds from anywhere",
+  ];
+
+  return (
+    <section className="py-[80px]" style={{ backgroundColor: "#f8f6f1" }}>
+      <div className="max-w-[1313px] mx-auto px-[65px]">
+        <div className="text-[56px] leading-[1.3] text-center mb-[80px]" style={{ color: "#052f31" }}>
+          <div style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800, fontStyle: "italic" }}>Everything you need.  </div>
+          <div style={{ fontFamily: "'Libre Caslon Condensed', serif", fontStyle: "italic" }}>One platform.</div>
+        </div>
+
+        <div className="flex items-start gap-[70px]">
+          <div className="flex flex-col gap-[48px] pt-[276px] w-[600px] shrink-0">
+            <span className="border border-[#052f31]/30 text-[#052f31] text-[14px] font-bold tracking-[-0.01em] px-[12px] py-[6px] rounded-full w-fit" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+              Zero out-of-policy spend
+            </span>
+            <div className="flex flex-col gap-[12px]">
+              <h3 className="text-[#052f31] text-[36px] leading-[1.05]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800 }}>
+                Programmable cards with real-time limits &amp; controls
+              </h3>
+              <div className="flex flex-col gap-[16px] mt-[8px]">
+                {features.map((f) => (
+                  <div key={f} className="flex items-start gap-[12px]">
+                    <div className="w-[20px] h-[20px] rounded-full flex items-center justify-center shrink-0 mt-[1px]" style={{ backgroundColor: "#36dd76" }}>
+                      <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                        <path d="M1 4L3.5 6.5L9 1" stroke="#052f31" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </div>
+                    <span className="text-[#052f31] text-[16px] leading-[1.3]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>{f}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-          <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-6 text-xs text-[#f1ebe2]/30 sm:flex-row sm:items-center">
-            <p>© 2024 Pluto. All rights reserved.</p>
-            <div className="flex gap-4">
-              <a href="#" className="hover:text-[#f1ebe2]/60 transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-[#f1ebe2]/60 transition-colors">Terms of Service</a>
-            </div>
+          <div className="flex-1">
+            <img src={platformPic} alt="Pluto platform" className="w-full h-auto object-contain" />
           </div>
         </div>
-      </footer>
+      </div>
+    </section>
+  );
+}
+
+function TrustedSection() {
+  const logos = [
+    { src: logoOrientTravel, alt: "Orient Travel", h: "49px" },
+    { src: logoHavas, alt: "Havas", h: "40px" },
+    { src: logoNnc, alt: "NNC", h: "36px" },
+    { src: logoFinflx, alt: "Finflx", h: "32px" },
+    { src: logoChicking, alt: "Chicking", h: "40px" },
+    { src: logoHuspy, alt: "Huspy", h: "36px" },
+    { src: logo1, alt: "Company", h: "36px" },
+    { src: logo2, alt: "Company", h: "40px" },
+    { src: logoCompany, alt: "Company", h: "36px" },
+    { src: logoMain, alt: "Company", h: "40px" },
+  ];
+
+  const stats = [
+    { figure: "10,000+", label: "Daily active users" },
+    { figure: "AED 2B+", label: "Spend managed annually" },
+    { figure: "98%", label: "Receipt capture rate" },
+  ];
+
+  return (
+    <section className="py-[80px]" style={{ backgroundColor: "#052f31" }}>
+      <div className="max-w-[1320px] mx-auto px-[60px]">
+        <div className="flex items-center justify-between mb-[60px]">
+          <h2 className="text-[56px] leading-[1.05]" style={{ color: "#f1ebe2", fontFamily: "'Inter Tight', sans-serif", fontWeight: 800, fontStyle: "italic" }}>
+            Trusted by <span style={{ fontFamily: "'Libre Caslon Condensed', serif" }}>UAE's leading companies</span>
+          </h2>
+          <button className="flex items-center gap-[8px] text-[#f1ebe2] text-[16px] font-bold border border-[#f1ebe2] rounded-[6px] px-[24px] h-[48px]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+            See Pluto in action
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-[40px] mb-[80px]">
+          {logos.map((l) => (
+            <img key={l.alt + l.src} src={l.src} alt={l.alt} className="object-contain opacity-80 hover:opacity-100 transition-opacity" style={{ height: l.h, filter: "brightness(0) invert(1)" }} />
+          ))}
+        </div>
+
+        <div className="flex gap-[24px] mb-[60px]">
+          {stats.map((s) => (
+            <div key={s.label} className="flex-1 border border-[#f1ebe2]/10 p-[32px]" style={{ backgroundColor: "#1d4143" }}>
+              <div className="text-[#f1ebe2] text-[56px] leading-[1.05] mb-[16px]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800 }}>
+                {s.figure}
+              </div>
+              <div className="text-[#9a9793] text-[14px]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>
+                {s.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex gap-[24px] p-[48px]" style={{ backgroundColor: "#1d4143" }}>
+          <div className="flex-1 flex flex-col justify-center">
+            <p className="text-[#f1ebe2] text-[22px] leading-[1.2] mb-[24px]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>
+              "Pluto definitely helps the business manage their operational spending in a most efficient manner and provide visibility of how the forecast would look like."
+            </p>
+            <span className="text-[#9a9793] text-[16px]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800 }}>
+              Jarna Gaglaani, Head of Financial Services
+            </span>
+          </div>
+          <div className="w-[300px] shrink-0">
+            <img src={testimonialPerson} alt="Jarna Gaglaani" className="w-full h-full object-cover rounded-[4px]" style={{ maxHeight: "280px" }} />
+          </div>
+          <div className="w-[260px] shrink-0 flex flex-col gap-[12px]">
+            <img src={videoThumb1} alt="Video" className="w-full h-auto object-cover rounded-[4px]" style={{ height: "130px" }} />
+            <img src={videoThumb2} alt="Video" className="w-full h-auto object-cover rounded-[4px]" style={{ height: "130px" }} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FormSection() {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    company: "",
+    email: "",
+    phone: "",
+    companySize: "",
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+  };
+
+  const inputClass = "w-full h-[48px] px-[16px] text-[#f1ebe2] text-[16px] border border-[rgba(255,255,255,0.15)] rounded-[4px] outline-none focus:border-[#36dd76] transition-colors";
+  const inputStyle = { backgroundColor: "#052f31", fontFamily: "'Inter Tight', sans-serif" };
+  const labelClass = "block text-[#f1ebe2] text-[13px] font-bold mb-[8px] tracking-[-0.01em]";
+
+  return (
+    <section className="py-[80px]" style={{ backgroundColor: "#052f31" }}>
+      <div className="max-w-[672px] mx-auto px-[60px]">
+        <div className="text-center mb-[40px]">
+          <div className="text-[56px] leading-[1.05] mb-[16px]">
+            <span className="text-[#f1ebe2]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800, fontStyle: "italic" }}>Get </span>
+            <span className="text-[#4ce586]" style={{ fontFamily: "'Libre Caslon Condensed', serif", fontStyle: "italic" }}>Free Access</span>
+          </div>
+          <p className="text-[#f1ebe2] text-[16px] leading-[1.3]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500 }}>
+            Join 250+ UAE companies managing spend with Pluto. Setup takes less than 5 minutes.
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-[57px] flex flex-col gap-[16px]" style={{ backgroundColor: "#1e4446" }}>
+          <div className="grid grid-cols-2 gap-[16px]">
+            <div>
+              <label className={labelClass} style={{ fontFamily: "'Inter Tight', sans-serif" }}>First Name</label>
+              <input
+                data-testid="input-first-name"
+                type="text" name="firstName" value={formData.firstName} onChange={handleChange}
+                className={inputClass} style={inputStyle} placeholder="John"
+              />
+            </div>
+            <div>
+              <label className={labelClass} style={{ fontFamily: "'Inter Tight', sans-serif" }}>Last Name</label>
+              <input
+                data-testid="input-last-name"
+                type="text" name="lastName" value={formData.lastName} onChange={handleChange}
+                className={inputClass} style={inputStyle} placeholder="Smith"
+              />
+            </div>
+          </div>
+          <div>
+            <label className={labelClass} style={{ fontFamily: "'Inter Tight', sans-serif" }}>Company</label>
+            <input
+              data-testid="input-company"
+              type="text" name="company" value={formData.company} onChange={handleChange}
+              className={inputClass} style={inputStyle} placeholder="Acme Corp"
+            />
+          </div>
+          <div>
+            <label className={labelClass} style={{ fontFamily: "'Inter Tight', sans-serif" }}>Business Email</label>
+            <input
+              data-testid="input-email"
+              type="email" name="email" value={formData.email} onChange={handleChange}
+              className={inputClass} style={inputStyle} placeholder="john@company.com"
+            />
+          </div>
+          <div>
+            <label className={labelClass} style={{ fontFamily: "'Inter Tight', sans-serif" }}>Phone Number</label>
+            <input
+              data-testid="input-phone"
+              type="tel" name="phone" value={formData.phone} onChange={handleChange}
+              className={inputClass} style={inputStyle} placeholder="+971 50 000 0000"
+            />
+          </div>
+          <div>
+            <label className={labelClass} style={{ fontFamily: "'Inter Tight', sans-serif" }}>Company Size</label>
+            <select
+              data-testid="select-company-size"
+              name="companySize" value={formData.companySize} onChange={handleChange}
+              className={inputClass} style={{ ...inputStyle, cursor: "pointer" }}
+            >
+              <option value="">Select company size</option>
+              <option value="1-10">1–10 employees</option>
+              <option value="11-50">11–50 employees</option>
+              <option value="51-200">51–200 employees</option>
+              <option value="201-500">201–500 employees</option>
+              <option value="500+">500+ employees</option>
+            </select>
+          </div>
+          <button
+            data-testid="button-submit"
+            type="submit"
+            className="w-full h-[52px] rounded-[6px] text-[#052f31] text-[16px] font-bold mt-[8px]"
+            style={{ backgroundColor: "#fbd258", fontFamily: "'Inter Tight', sans-serif" }}
+          >
+            Get Free Access →
+          </button>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t pt-[45px] pb-[24px] px-[28px]" style={{ backgroundColor: "#052f31", borderColor: "rgba(255,255,255,0.06)" }}>
+      <div className="flex items-center justify-between pb-[28px] border-b" style={{ borderColor: "rgba(255,255,255,0.1)", maxWidth: "1351px" }}>
+        <div className="flex items-center gap-[16px]">
+          <img src={footerPluto} alt="Pluto" className="h-[22px] w-auto object-contain" />
+          <div className="w-px h-[26px] bg-white/20" />
+          <img src={footerTamara} alt="Tamara" className="h-[22px] w-auto object-contain" />
+        </div>
+        <div className="flex items-center gap-[24px]">
+          {["About", "Features", "Proof", "Pricing"].map((link) => (
+            <span key={link} className="text-[#9a9793] text-[13px] tracking-[0.25px] cursor-pointer hover:text-[#f1ebe2] transition-colors" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+              {link}
+            </span>
+          ))}
+        </div>
+        <div className="flex items-center gap-[8px]">
+          {["ISO 27001", "PCI DSS", "SOC 2"].map((badge) => (
+            <div key={badge} className="flex items-center gap-[6px] border rounded-full px-[12px] py-[4px]" style={{ backgroundColor: "rgba(255,255,255,0.04)", borderColor: "rgba(255,255,255,0.1)" }}>
+              <div className="w-[6px] h-[6px] rounded-full shrink-0" style={{ backgroundColor: "#36dd76" }} />
+              <span className="text-[#9a9793] text-[11px] font-semibold tracking-[0.3px] whitespace-nowrap" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                {badge}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="flex items-center justify-between pt-[12px]" style={{ maxWidth: "1352px" }}>
+        <span className="text-[#9a9793] text-[12px] tracking-[0.3px]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+          © 2025 Pluto. All rights reserved.
+        </span>
+        <div className="flex items-center gap-[16px]">
+          <span className="text-[#9a9793] text-[12px] tracking-[0.3px] cursor-pointer hover:text-[#f1ebe2] transition-colors" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+            Privacy Policy
+          </span>
+          <span className="text-[#9a9793] text-[12px] tracking-[0.3px] cursor-pointer hover:text-[#f1ebe2] transition-colors" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+            Terms of Service
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function About() {
+  return (
+    <div className="min-h-screen" style={{ backgroundColor: "#052f31" }}>
+      <Nav />
+      <HeroSection />
+      <FeaturesStrip />
+      <AboutPluto />
+      <Pricing />
+      <ChaosSection />
+      <ExtendingSection />
+      <PlatformSection />
+      <TrustedSection />
+      <FormSection />
+      <Footer />
     </div>
   );
-};
+}
+
+export default About;

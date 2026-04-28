@@ -7,39 +7,46 @@ A full-stack landing page for Pluto's partnership with Tamara Merchants. Pluto i
 - **Frontend**: React 18 + TypeScript, Wouter (routing), TanStack Query, Tailwind CSS, shadcn/ui
 - **Backend**: Express.js + Drizzle ORM + PostgreSQL
 - **Build**: Vite (frontend) + tsx (backend)
-- **Fonts**: Inter Tight, Libre Caslon Condensed
+- **Fonts**: Inter Tight (all weights 400–800, italic), Libre Caslon Condensed (400/700, italic)
 
 ## Architecture
-- `client/src/pages/About.tsx` — Full landing page (single page)
-- `client/src/App.tsx` — App routing
+- `client/src/pages/About.tsx` — Full landing page with all 10 sections (single component file)
+- `client/src/App.tsx` — App routing (maps "/" to About component)
 - `server/routes.ts` — API routes
 - `server/storage.ts` — Data access layer
 - `shared/schema.ts` — Drizzle schema + Zod types
-- `client/public/figmaAssets/` — Logos, icons, and SVG assets
+- `client/public/figmaAssets/sections/` — All 57 Figma assets (screenshots, logos, icons, photos)
+- `client/public/figmaAssets/` — Additional SVG/PNG assets
 
-## Landing Page Sections
-1. **Navbar** — Sticky nav with Pluto + Tamara logos, nav links, CTA
-2. **Hero** — "Chaos Out. Control in." + dashboard mockup UI
-3. **Features Strip** — Corporate Cards, Bill Payments, Reimbursements, AI Sync, Tracking
-4. **About Pluto** — Product overview + card management mockup
-5. **Free for Tamara** — Without/With Pluto comparison + pricing mockup
-6. **Chaos Before Pluto** — Problem section with phone mockups
-7. **Extending Tamara with Pluto** — Co-branded section with feature cards
-8. **Our Platform** — Interactive tab section with 4 platform features
-9. **Trusted Companies** — UAE company logos + stats (10,000+, AED 2B+, 98%)
-10. **Testimonial** — Customer quote
-11. **Get Free Access** — Sign-up form with success state
-12. **Footer** — Logos + links
+## Landing Page Sections (in order)
+1. **Nav** — Sticky nav with Pluto + Tamara logos, nav links, "Book a Demo" + yellow CTA
+2. **HeroSection** — "Chaos Out. / Control In." + MacBook+iPhone+card composite
+3. **FeaturesStrip** — 5 feature cards as Figma screenshot
+4. **AboutPluto** — Product description + tag pills + G2 reviews image
+5. **Pricing** — Two plan cards: Enterprise FREE vs AED 3,500+ Standard
+6. **ChaosSection** — Before/After comparison with phone screenshots
+7. **ExtendingSection** — 4 feature cards: Suite / Tracking / Cashback / Support
+8. **PlatformSection** — Programmable cards feature list + platform dashboard image
+9. **TrustedSection** — Company logos + stats (10,000+ / AED 2B+ / 98%) + testimonial
+10. **FormSection** — "Get Free Access" form (6 fields + yellow submit button)
+11. **Footer** — Logos + nav links + ISO/PCI/SOC badges + copyright
 
-## Design System
-- **Background**: `#052f31` (dark teal), `#021314` (near-black)
-- **Card**: `#1d4143`, `#0a1e1f`, `#0d2b2d`
-- **Green accent**: `#36dd76` (primary), `#4be586` (light)
-- **Text**: `#f1ebe2` (warm white/cream)
-- **Font**: Inter Tight (primary), Libre Caslon Condensed (italic headings)
+## Design Tokens
+- **Main dark bg**: `#052f31`
+- **Card bg**: `#1d4143`
+- **Light bg**: `#f8f6f1`
+- **Beige card**: `#f1ebe2`
+- **Form bg**: `#1e4446`
+- **Primary green**: `#36dd76`
+- **Light green text**: `#4ce586`
+- **Warm white text**: `#f1ebe2`
+- **Yellow CTA**: `#fbd258`
+- **Muted text**: `#9a9793`
+- **Coral negative**: `#ff8887`
 
-## Colors (CSS Variables)
-See `client/src/index.css` for full variable definitions.
+## Figma Source
+Design file: https://www.figma.com/design/NXaA9mgumPgaOoIShDBJXg/Tamara-x-Pluto
+All assets downloaded from Figma MCP to `client/public/figmaAssets/sections/`
 
 ## Running
 - Development: `npm run dev` (starts both Express + Vite on port 5000)
