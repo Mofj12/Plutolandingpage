@@ -1,3 +1,6 @@
+@import url("https://fonts.googleapis.com/css?family=Inter+Tight:700,500,400,600,italic");
+
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -6,8 +9,6 @@
     all: unset;
   }
 }
-
-@import url("https://fonts.googleapis.com/css?family=Inter+Tight:700,var(--desktop-body-s-med-14-font-weight),500,400,var(--desktop-btn-l-bold-16-font-weight),600,var(--desktop-body-m-med-16-font-weight),italic");
 
 :root {
   --bgbg-sub-700: rgba(29, 65, 67, 1);
@@ -141,10 +142,6 @@
     transform: translateY(calc(-100% - var(--gap)));
   }
 }
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 @layer base {
   :root {
