@@ -307,7 +307,7 @@ function ExtendingSection() {
   ];
 
   return (
-    <section id="features" className="py-[80px]" style={{ backgroundColor: "#052f31" }}>
+    <section className="py-[80px]" style={{ backgroundColor: "#052f31" }}>
       <div className="max-w-[1060px] mx-auto px-[60px] flex flex-col gap-[56px] items-center">
         <div className="flex flex-col gap-[24px] items-center text-center">
           <div className="flex items-center gap-[24px]">
@@ -441,7 +441,7 @@ function PlatformSection() {
   const tab = TAB_DATA[activeTab];
 
   return (
-    <section className="pt-[80px] pb-0" style={{ backgroundColor: "#f8f6f1" }}>
+    <section id="features" className="pt-[80px] pb-0" style={{ backgroundColor: "#f8f6f1" }}>
       <div className="max-w-[1313px] mx-auto px-[65px]">
         <div className="text-[56px] leading-[1.2] text-center mb-[56px]">
           <div className="text-[#052f31]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800, fontStyle: "italic" }}>Everything you need.</div>
