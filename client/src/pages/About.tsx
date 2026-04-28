@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const A = (file: string) => `/figmaAssets/sections/${file}`;
 
-const plutoLogo = A("pluto-logo.png");
+const plutoLogo = A("pluto-logo.svg");
 const tamaraWordmark = A("tamara-wordmark.png");
 const heroComposite = A("hero-right-composite.png");
 const featureStripImg = A("features-strip.png");
@@ -11,18 +11,18 @@ const chaosPhoneBezel = A("phone-bezel-v2.png");
 const chaosAvatarMohammed = A("chaos-avatar-mohammed.jpg");
 const chaosAvatarSama = A("chaos-avatar-sama.jpg");
 const chaosAvatarSamaPhoto = A("chaos-avatar-sama-photo.jpg");
-const chaosPlutoiqAvatar = A("plutoiq-logo-avatar.png");
-const chaosPlutoiqChatIcon = A("plutoiq-chat-icon.png");
+const chaosPlutoiqAvatar = A("plutoiq-logo-avatar.svg");
+const chaosPlutoiqChatIcon = A("plutoiq-chat-icon.svg");
 const chaosMarkAvatar = A("mark-avatar.jpg");
 const platformPic = A("platform-pic.png");
 const testimonialPerson = A("testimonial-person.jpg");
 const trustedLogosImg = A("trusted-logos.png");
 
-const iconMoney = A("icon-money.png");
-const iconGraph = A("icon-graph.png");
-const iconMessage = A("icon-message.png");
-const iconBriefcase = A("icon-briefcase.png");
-const footerPluto = A("footer-pluto.png");
+const iconMoney = A("icon-money.svg");
+const iconGraph = A("icon-graph.svg");
+const iconMessage = A("icon-message.svg");
+const iconBriefcase = A("icon-briefcase.svg");
+const footerPluto = A("footer-pluto.svg");
 const footerTamara = A("footer-tamara.png");
 
 function CheckIcon({ color = "#36dd76" }: { color?: string }) {
