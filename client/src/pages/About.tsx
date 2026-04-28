@@ -7,7 +7,11 @@ const tamaraWordmark = A("tamara-wordmark.png");
 const heroComposite = A("hero-right-composite.png");
 const featureStripImg = A("features-strip.png");
 const aboutPlutoRightImg = A("about-pluto-right.png");
-const chaosNowCard = A("chaos-left-card.png");
+const chaosPhoneScreen = A("chaos-phone-screen.png");
+const chaosPhoneBezel = A("chaos-phone-bezel.png");
+const chaosAvatarMohammed = A("chaos-avatar-mohammed.jpg");
+const chaosAvatarSama = A("chaos-avatar-sama.jpg");
+const chaosAvatarSamaPhoto = A("chaos-avatar-sama-photo.jpg");
 const platformPic = A("platform-pic.png");
 const testimonialPerson = A("testimonial-person.jpg");
 const trustedLogosImg = A("trusted-logos.png");
@@ -290,97 +294,153 @@ function Pricing() {
   );
 }
 
-const CHAOS_MESSAGES = [
-  {
-    avatar: <div className="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0 text-white text-[13px] font-bold" style={{ background: "linear-gradient(135deg,#7bafd4,#5590c0)" }}>SA</div>,
-    name: "Sama Asfar (Sales)",
-    message: "Any updates on approving my travel expenses?",
-    time: "1m ago",
-  },
-  {
-    avatar: (
-      <div className="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#fff", border: "1px solid #e0e0e0" }}>
-        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+function InboxRow({
+  avatar, name, message, time, dimmed = false,
+}: {
+  avatar: React.ReactNode; name: string; message: string; time: string; dimmed?: boolean;
+}) {
+  return (
+    <div
+      className="flex items-center gap-[14px] px-[16px] py-[14px]"
+      style={{ borderBottom: "1px solid rgba(5,47,49,0.07)", opacity: dimmed ? 0.45 : 1 }}
+    >
+      <div className="shrink-0">{avatar}</div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-baseline justify-between gap-[8px]">
+          <span className="text-[#1d4143] text-[13px] font-bold truncate" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{name}</span>
+          <span className="text-[#052f31] text-[11px] shrink-0 opacity-35" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{time}</span>
+        </div>
+        <p className="text-[#052f31] text-[12px] leading-[1.3] mt-[3px] truncate opacity-70" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{message}</p>
       </div>
-    ),
-    name: "Noura (Marketing)",
-    message: "Hi Mark, I need the OTP you received on the company credit card for our Facebook Ads. I got ...",
-    time: "3m ago",
-  },
-  {
-    avatar: (
-      <div className="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#25D366" }}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.32.57 3.56.57a1 1 0 011 1V20a1 1 0 01-1 1C9.4 21 3 14.6 3 6.5a1 1 0 011-1H7.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-      </div>
-    ),
-    name: "Ahmad Ansari (CFO)",
-    message: "6 Missed Call",
-    time: "5m ago",
-  },
-  {
-    avatar: <div className="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0 text-white text-[13px] font-bold" style={{ background: "linear-gradient(135deg,#c8a080,#a07050)" }}>MA</div>,
-    name: "Mohammed (Auditor)",
-    message: "Hi Mark! There are 187 transactions without any receipts. What happened?",
-    time: "7m ago",
-  },
-  {
-    avatar: <div className="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0 text-white text-[13px] font-bold" style={{ background: "linear-gradient(135deg,#7bafd4,#5590c0)" }}>SA</div>,
-    name: "Sama Asfar",
-    message: "Reminder: 3 pending approvals from last week still unresolved...",
-    time: "15m ago",
-  },
-];
+    </div>
+  );
+}
 
 function ChaosSection() {
   return (
-    <section className="py-[80px] px-[60px]" style={{ backgroundColor: "#f1ebe2" }}>
-      <div className="max-w-[1280px] mx-auto">
+    <section className="py-[80px] px-[60px]" style={{ backgroundColor: "#f8f6f1" }}>
+      <div className="max-w-[1440px] mx-auto">
         {/* Heading */}
-        <h2 className="text-[56px] leading-[1.1] mb-[48px]">
+        <h2 className="text-[56px] leading-[1.05] mb-[48px]">
           <span className="text-[#052f31]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 800, fontStyle: "italic" }}>The Chaos before </span>
           <span className="text-[#052f31]" style={{ fontFamily: "'Libre Caslon Condensed', serif", fontStyle: "italic" }}>Pluto</span>
         </h2>
 
-        <div className="grid grid-cols-2 gap-[24px]">
-          {/* LEFT CARD — The Old Way */}
-          <div className="rounded-[20px] overflow-hidden p-[40px] flex flex-col gap-[28px]" style={{ backgroundColor: "#e9e3d8" }}>
-            <div className="flex flex-col gap-[20px]">
-              <span className="inline-flex items-center px-[16px] py-[8px] rounded-full text-white text-[14px] font-bold w-fit" style={{ backgroundColor: "#e06b6b", fontFamily: "'Inter Tight', sans-serif" }}>
-                The Old Way
-              </span>
-              <p className="text-[#052f31] text-[28px] leading-[1.2]" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 700 }}>
+        <div className="grid grid-cols-2 gap-[24px] items-stretch">
+          {/* ── LEFT CARD — The Old Way ── */}
+          <div className="rounded-[0px] overflow-hidden flex flex-col" style={{ backgroundColor: "#f1ebe2" }}>
+            <div className="p-[48px] pb-[32px]">
+              {/* Badge */}
+              <div className="inline-flex items-center px-[14px] h-[32px] rounded-[90px] mb-[28px]" style={{ backgroundColor: "#ff8887" }}>
+                <span className="text-[#052f31] text-[14px] font-bold" style={{ fontFamily: "'Inter Tight', sans-serif" }}>The Old Way</span>
+              </div>
+              {/* Title */}
+              <p className="text-[#052f31] text-[36px] leading-[1.05] font-semibold" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
                 OTP sharing, petty cash vouchers, email approvals, overspending...
               </p>
             </div>
 
-            {/* Mock inbox/chat list */}
-            <div className="rounded-[12px] overflow-hidden" style={{ backgroundColor: "#f5f3ef" }}>
+            {/* Inbox mock UI */}
+            <div className="mx-[28px] mb-[0px] rounded-t-[12px] overflow-hidden flex-1" style={{ backgroundColor: "#f8f6f1" }}>
               {/* Search bar */}
-              <div className="px-[16px] py-[10px]" style={{ borderBottom: "1px solid rgba(5,47,49,0.08)" }}>
+              <div className="px-[14px] py-[10px]" style={{ borderBottom: "1px solid rgba(5,47,49,0.08)" }}>
                 <div className="rounded-[8px] h-[32px] flex items-center px-[10px] gap-[8px]" style={{ backgroundColor: "rgba(5,47,49,0.06)" }}>
                   <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="6" r="5" stroke="#9a9793" strokeWidth="1.5"/><path d="M10 10l4 4" stroke="#9a9793" strokeWidth="1.5" strokeLinecap="round"/></svg>
                   <span className="text-[#9a9793] text-[12px]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>Search</span>
                 </div>
               </div>
-              {/* Messages */}
-              {CHAOS_MESSAGES.map((msg, i) => (
-                <div key={i} className="flex items-start gap-[12px] px-[16px] py-[12px]" style={{ borderBottom: i < CHAOS_MESSAGES.length - 1 ? "1px solid rgba(5,47,49,0.07)" : undefined, opacity: i === CHAOS_MESSAGES.length - 1 ? 0.45 : 1 }}>
-                  {msg.avatar}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-[2px]">
-                      <span className="text-[#052f31] text-[13px] font-bold truncate" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{msg.name}</span>
-                      <span className="text-[#9a9793] text-[11px] shrink-0 ml-[8px]" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{msg.time}</span>
-                    </div>
-                    <p className="text-[#6b6b6b] text-[12px] leading-[1.35] truncate" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{msg.message}</p>
+
+              {/* Row 1 — Sama Asfar (Sales) */}
+              <InboxRow
+                avatar={<div className="w-[44px] h-[44px] rounded-full overflow-hidden shrink-0"><img src={chaosAvatarSamaPhoto} alt="" className="w-full h-full object-cover" /></div>}
+                name="Sama Asfar (Sales)"
+                message="Any updates on approving my travel expenses?"
+                time="1m ago"
+              />
+
+              {/* Row 2 — Noura (Marketing) — Gmail icon */}
+              <InboxRow
+                avatar={
+                  <div className="w-[44px] h-[44px] rounded-full bg-white flex items-center justify-center shrink-0" style={{ border: "1px solid #e8e8e8" }}>
+                    <svg width="22" height="18" viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3 0h42c1.66 0 3 1.34 3 3v30c0 1.66-1.34 3-3 3H3c-1.66 0-3-1.34-3-3V3C0 1.34 1.34 0 3 0z" fill="white"/>
+                      <path d="M3 3l21 13.5L45 3" stroke="#EA4335" strokeWidth="3" strokeLinecap="round"/>
+                      <path d="M0 3l24 15L48 3" fill="none"/>
+                      <path fill="#EA4335" d="M0 4.5V33l13.5-14.25z"/>
+                      <path fill="#34A853" d="M48 4.5V33L34.5 18.75z"/>
+                      <path fill="#FBBC05" d="M34.5 18.75L48 33H0L13.5 18.75 24 25.5z"/>
+                      <path fill="#4285F4" d="M0 33h48l-13.5-14.25L24 25.5l-10.5-6.75z"/>
+                    </svg>
                   </div>
-                </div>
-              ))}
+                }
+                name="Noura (Marketing)"
+                message="Hi Mark, I need the OTP you received on the company credit card for our Facebook Ads. I got ..."
+                time="3m ago"
+              />
+
+              {/* Row 3 — Ahmad Ansari (CFO) — WhatsApp missed call */}
+              <InboxRow
+                avatar={
+                  <div className="w-[44px] h-[44px] rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#25D366" }}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                      <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C9.39 21 3 14.61 3 6.5c0-.55.45-1 1-1H7.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                  </div>
+                }
+                name="Ahmad Ansari (CFO)"
+                message="6 Missed Call"
+                time="5m ago"
+              />
+
+              {/* Row 4 — Mohammed (Auditor) */}
+              <InboxRow
+                avatar={<div className="w-[44px] h-[44px] rounded-full overflow-hidden shrink-0"><img src={chaosAvatarMohammed} alt="" className="w-full h-full object-cover" /></div>}
+                name="Mohammed (Auditor)"
+                message="Hi Mark! There are 187 transactions without any receipts. What happened?"
+                time="7m ago"
+              />
+
+              {/* Row 5 — Sama Asfar (dimmed, partially visible) */}
+              <InboxRow
+                avatar={<div className="w-[44px] h-[44px] rounded-full overflow-hidden shrink-0"><img src={chaosAvatarSama} alt="" className="w-full h-full object-cover" /></div>}
+                name="Sama Asfar"
+                message="Please reply ASAP, the ads need to be published by 12:20 pm."
+                time="15m ago"
+                dimmed={true}
+              />
             </div>
           </div>
 
-          {/* RIGHT CARD — Now with Pluto (image asset) */}
-          <div className="rounded-[20px] overflow-hidden">
-            <img src={chaosNowCard} alt="Now with Pluto" className="w-full h-full object-cover object-top" />
+          {/* ── RIGHT CARD — Now with Pluto ── */}
+          <div className="rounded-[0px] overflow-hidden flex flex-col" style={{ backgroundColor: "#f1ebe2" }}>
+            <div className="p-[48px] pb-[32px]">
+              {/* Badge */}
+              <div className="inline-flex items-center px-[16px] h-[32px] rounded-[128px] mb-[28px]" style={{ backgroundColor: "#36dd76" }}>
+                <span className="text-[#052f31] text-[14px] font-bold" style={{ fontFamily: "'Inter Tight', sans-serif" }}>Now with Pluto</span>
+              </div>
+              {/* Title */}
+              <p className="text-[#052f31] text-[36px] leading-[1.05] font-semibold" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                Your expenses, reports, and team spending — all in one centralized system.
+              </p>
+            </div>
+
+            {/* Phone mockup */}
+            <div className="flex-1 flex items-end justify-center px-[40px] pb-0 overflow-hidden">
+              <div className="relative w-[260px] h-[530px] shrink-0">
+                {/* Phone screen content */}
+                <img
+                  src={chaosPhoneScreen}
+                  alt="PlutoIQ"
+                  className="absolute inset-0 w-full h-full object-cover rounded-[32px]"
+                />
+                {/* Phone bezel overlay */}
+                <img
+                  src={chaosPhoneBezel}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
